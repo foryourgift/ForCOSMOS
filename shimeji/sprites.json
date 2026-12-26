@@ -1,0 +1,838 @@
+{
+ "unit": "모든 그림이 같은 배율. 그림 픽셀 392 = 서 있는 캐릭터 키. 화면 키 H로 그리려면 전부 H/392 배.",
+ "standHeight": 392,
+ "neckAboveFoot": 204.49,
+ "hipAboveFoot": 97.53,
+ "uniformNeckAboveFoot": 210.79,
+ "legX": [
+  -19.82,
+  20.45
+ ],
+ "poseHeight": {
+  "sit": 319.8,
+  "sleep": 294.0,
+  "read": 401.5,
+  "fall": 364.5,
+  "land": 288.7,
+  "dust": 413.3,
+  "watch": 409.3,
+  "hello": 411.9,
+  "stretch": 411.9,
+  "tea": 293.4,
+  "think": 413.7,
+  "desk": 364.1,
+  "grab": 417.8,
+  "power": 387.6,
+  "bed": 208.0,
+  "prone": 230.6,
+  "wake": 363.2
+ },
+ "lyingHeadX": {
+  "bed": 109.2,
+  "prone": 53.2
+ },
+ "orb": [
+  -69.1,
+  -225.7
+ ],
+ "gaze": {
+  "front_head": {
+   "range": [
+    3.15,
+    0.94
+   ],
+   "eyes": [
+    {
+     "blank": {
+      "file": "gaze_front_head_0_blank.webp",
+      "w": 42,
+      "h": 22,
+      "dx": -53.8,
+      "dy": -56.0,
+      "kb": 0.5
+     },
+     "iris": {
+      "file": "gaze_front_head_0_iris.webp",
+      "w": 42,
+      "h": 22,
+      "dx": -53.8,
+      "dy": -56.0,
+      "kb": 0.9
+     },
+     "mask": {
+      "file": "gaze_front_head_0_mask.webp",
+      "w": 42,
+      "h": 22,
+      "dx": -53.8,
+      "dy": -56.0,
+      "kb": 0.4
+     }
+    },
+    {
+     "blank": {
+      "file": "gaze_front_head_1_blank.webp",
+      "w": 43,
+      "h": 22,
+      "dx": 12.27,
+      "dy": -56.0,
+      "kb": 0.6
+     },
+     "iris": {
+      "file": "gaze_front_head_1_iris.webp",
+      "w": 43,
+      "h": 22,
+      "dx": 12.27,
+      "dy": -56.0,
+      "kb": 0.8
+     },
+     "mask": {
+      "file": "gaze_front_head_1_mask.webp",
+      "w": 43,
+      "h": 22,
+      "dx": 12.27,
+      "dy": -56.0,
+      "kb": 0.4
+     }
+    }
+   ]
+  },
+  "pose_sit": {
+   "range": [
+    3.92,
+    1.4
+   ],
+   "eyes": [
+    {
+     "blank": {
+      "file": "gaze_pose_sit_0_blank.webp",
+      "w": 55,
+      "h": 30,
+      "dx": -53.76,
+      "dy": -173.6,
+      "kb": 0.8
+     },
+     "iris": {
+      "file": "gaze_pose_sit_0_iris.webp",
+      "w": 55,
+      "h": 30,
+      "dx": -53.76,
+      "dy": -173.6,
+      "kb": 0.9
+     },
+     "mask": {
+      "file": "gaze_pose_sit_0_mask.webp",
+      "w": 55,
+      "h": 30,
+      "dx": -53.76,
+      "dy": -173.6,
+      "kb": 0.5
+     }
+    },
+    {
+     "blank": {
+      "file": "gaze_pose_sit_1_blank.webp",
+      "w": 43,
+      "h": 32,
+      "dx": 15.68,
+      "dy": -188.16,
+      "kb": 0.9
+     },
+     "iris": {
+      "file": "gaze_pose_sit_1_iris.webp",
+      "w": 43,
+      "h": 32,
+      "dx": 15.68,
+      "dy": -188.16,
+      "kb": 0.9
+     },
+     "mask": {
+      "file": "gaze_pose_sit_1_mask.webp",
+      "w": 43,
+      "h": 32,
+      "dx": 15.68,
+      "dy": -188.16,
+      "kb": 0.4
+     }
+    }
+   ]
+  },
+  "pose_tea": {
+   "range": [
+    4.65,
+    1.45
+   ],
+   "eyes": [
+    {
+     "blank": {
+      "file": "gaze_pose_tea_0_blank.webp",
+      "w": 51,
+      "h": 27,
+      "dx": -40.09,
+      "dy": -162.1,
+      "kb": 0.7
+     },
+     "iris": {
+      "file": "gaze_pose_tea_0_iris.webp",
+      "w": 51,
+      "h": 27,
+      "dx": -40.09,
+      "dy": -162.1,
+      "kb": 0.8
+     },
+     "mask": {
+      "file": "gaze_pose_tea_0_mask.webp",
+      "w": 51,
+      "h": 27,
+      "dx": -40.09,
+      "dy": -162.1,
+      "kb": 0.4
+     }
+    },
+    {
+     "blank": {
+      "file": "gaze_pose_tea_1_blank.webp",
+      "w": 42,
+      "h": 29,
+      "dx": 22.08,
+      "dy": -165.58,
+      "kb": 1.0
+     },
+     "iris": {
+      "file": "gaze_pose_tea_1_iris.webp",
+      "w": 42,
+      "h": 29,
+      "dx": 22.08,
+      "dy": -165.58,
+      "kb": 0.8
+     },
+     "mask": {
+      "file": "gaze_pose_tea_1_mask.webp",
+      "w": 42,
+      "h": 29,
+      "dx": 22.08,
+      "dy": -165.58,
+      "kb": 0.4
+     }
+    }
+   ]
+  }
+ },
+ "sprites": {
+  "blush_front_head": {
+   "file": "blush_front_head.webp",
+   "w": 218,
+   "h": 195,
+   "dx": -106.65,
+   "dy": -188.13,
+   "kb": 1.4
+  },
+  "blush_pose_prone": {
+   "file": "blush_pose_prone.webp",
+   "w": 324,
+   "h": 234,
+   "dx": -161.64,
+   "dy": -230.55,
+   "kb": 1.2
+  },
+  "blush_pose_sit": {
+   "file": "blush_pose_sit.webp",
+   "w": 225,
+   "h": 321,
+   "dx": -128.8,
+   "dy": -319.76,
+   "kb": 1.2
+  },
+  "blush_pose_sleep": {
+   "file": "blush_pose_sleep.webp",
+   "w": 221,
+   "h": 296,
+   "dx": -114.8,
+   "dy": -294.56,
+   "kb": 1.1
+  },
+  "blush_pose_tea": {
+   "file": "blush_pose_tea.webp",
+   "w": 209,
+   "h": 295,
+   "dx": -107.48,
+   "dy": -293.99,
+   "kb": 1.1
+  },
+  "front_blink": {
+   "file": "front_blink.webp",
+   "w": 218,
+   "h": 195,
+   "dx": -106.65,
+   "dy": -188.13,
+   "kb": 14.4
+  },
+  "front_body": {
+   "file": "front_body.webp",
+   "w": 117,
+   "h": 124,
+   "dx": -57.57,
+   "dy": -116.09,
+   "kb": 5.2
+  },
+  "front_head": {
+   "file": "front_head.webp",
+   "w": 218,
+   "h": 195,
+   "dx": -106.65,
+   "dy": -188.13,
+   "kb": 14.7
+  },
+  "front_leg_l": {
+   "file": "front_leg_l.webp",
+   "w": 60,
+   "h": 119,
+   "dx": -39.64,
+   "dy": -20.13,
+   "kb": 2.4
+  },
+  "front_leg_r": {
+   "file": "front_leg_r.webp",
+   "w": 61,
+   "h": 120,
+   "dx": -20.76,
+   "dy": -20.76,
+   "kb": 2.3
+  },
+  "pet_front_head": {
+   "file": "pet_front_head.webp",
+   "w": 218,
+   "h": 195,
+   "dx": -106.65,
+   "dy": -188.13,
+   "kb": 14.4
+  },
+  "pet_pose_prone": {
+   "file": "pet_pose_prone.webp",
+   "w": 324,
+   "h": 234,
+   "dx": -161.64,
+   "dy": -230.55,
+   "kb": 20.3
+  },
+  "pet_pose_sit": {
+   "file": "pet_pose_sit.webp",
+   "w": 225,
+   "h": 321,
+   "dx": -128.8,
+   "dy": -319.76,
+   "kb": 20.7
+  },
+  "pet_pose_tea": {
+   "file": "pet_pose_tea.webp",
+   "w": 209,
+   "h": 295,
+   "dx": -107.48,
+   "dy": -293.99,
+   "kb": 20.1
+  },
+  "pose_bed": {
+   "file": "pose_bed.webp",
+   "w": 412,
+   "h": 213,
+   "dx": -203.5,
+   "dy": -208.66,
+   "kb": 22.0
+  },
+  "pose_desk": {
+   "file": "pose_desk.webp",
+   "w": 244,
+   "h": 366,
+   "dx": -122.22,
+   "dy": -364.77,
+   "kb": 28.6
+  },
+  "pose_desk_blink": {
+   "file": "pose_desk_blink.webp",
+   "w": 244,
+   "h": 366,
+   "dx": -122.22,
+   "dy": -364.77,
+   "kb": 28.4
+  },
+  "pose_dust": {
+   "file": "pose_dust.webp",
+   "w": 206,
+   "h": 414,
+   "dx": -106.76,
+   "dy": -413.85,
+   "kb": 22.6
+  },
+  "pose_fall": {
+   "file": "pose_fall.webp",
+   "w": 238,
+   "h": 366,
+   "dx": -126.85,
+   "dy": -365.06,
+   "kb": 25.1
+  },
+  "pose_grab": {
+   "file": "pose_grab.webp",
+   "w": 211,
+   "h": 420,
+   "dx": -180.6,
+   "dy": -45.75,
+   "kb": 21.2
+  },
+  "pose_hang": {
+   "file": "pose_hang.webp",
+   "w": 204,
+   "h": 379,
+   "dx": -162.96,
+   "dy": -20.72,
+   "kb": 20.4
+  },
+  "pose_hello": {
+   "file": "pose_hello.webp",
+   "w": 205,
+   "h": 414,
+   "dx": -103.42,
+   "dy": -413.09,
+   "kb": 26.1
+  },
+  "pose_hello_blink": {
+   "file": "pose_hello_blink.webp",
+   "w": 205,
+   "h": 414,
+   "dx": -103.42,
+   "dy": -413.09,
+   "kb": 26.1
+  },
+  "pose_land": {
+   "file": "pose_land.webp",
+   "w": 213,
+   "h": 290,
+   "dx": -92.99,
+   "dy": -289.3,
+   "kb": 20.2
+  },
+  "pose_power": {
+   "file": "pose_power.webp",
+   "w": 211,
+   "h": 393,
+   "dx": -126.34,
+   "dy": -387.56,
+   "kb": 27.0
+  },
+  "pose_power_blink": {
+   "file": "pose_power_blink.webp",
+   "w": 211,
+   "h": 393,
+   "dx": -126.34,
+   "dy": -387.56,
+   "kb": 26.8
+  },
+  "pose_prone": {
+   "file": "pose_prone.webp",
+   "w": 324,
+   "h": 234,
+   "dx": -161.64,
+   "dy": -230.55,
+   "kb": 20.7
+  },
+  "pose_prone_blink": {
+   "file": "pose_prone_blink.webp",
+   "w": 324,
+   "h": 234,
+   "dx": -161.64,
+   "dy": -230.55,
+   "kb": 20.3
+  },
+  "pose_read": {
+   "file": "pose_read.webp",
+   "w": 217,
+   "h": 404,
+   "dx": -115.92,
+   "dy": -402.08,
+   "kb": 22.8
+  },
+  "pose_read_blink": {
+   "file": "pose_read_blink.webp",
+   "w": 217,
+   "h": 404,
+   "dx": -115.92,
+   "dy": -402.08,
+   "kb": 22.5
+  },
+  "pose_sit": {
+   "file": "pose_sit.webp",
+   "w": 225,
+   "h": 321,
+   "dx": -128.8,
+   "dy": -319.76,
+   "kb": 21.1
+  },
+  "pose_sit_blink": {
+   "file": "pose_sit_blink.webp",
+   "w": 225,
+   "h": 321,
+   "dx": -128.8,
+   "dy": -319.76,
+   "kb": 20.7
+  },
+  "pose_sleep": {
+   "file": "pose_sleep.webp",
+   "w": 221,
+   "h": 296,
+   "dx": -114.8,
+   "dy": -294.56,
+   "kb": 18.9
+  },
+  "pose_stretch": {
+   "file": "pose_stretch.webp",
+   "w": 225,
+   "h": 414,
+   "dx": -115.62,
+   "dy": -412.51,
+   "kb": 23.4
+  },
+  "pose_tea": {
+   "file": "pose_tea.webp",
+   "w": 209,
+   "h": 295,
+   "dx": -107.48,
+   "dy": -293.99,
+   "kb": 20.3
+  },
+  "pose_tea_blink": {
+   "file": "pose_tea_blink.webp",
+   "w": 209,
+   "h": 295,
+   "dx": -107.48,
+   "dy": -293.99,
+   "kb": 20.1
+  },
+  "pose_think": {
+   "file": "pose_think.webp",
+   "w": 198,
+   "h": 416,
+   "dx": -131.89,
+   "dy": -414.83,
+   "kb": 23.4
+  },
+  "pose_think_blink": {
+   "file": "pose_think_blink.webp",
+   "w": 198,
+   "h": 416,
+   "dx": -131.89,
+   "dy": -414.83,
+   "kb": 23.2
+  },
+  "pose_wake": {
+   "file": "pose_wake.webp",
+   "w": 420,
+   "h": 369,
+   "dx": -210.59,
+   "dy": -363.22,
+   "kb": 29.6
+  },
+  "pose_wake_blink": {
+   "file": "pose_wake_blink.webp",
+   "w": 420,
+   "h": 369,
+   "dx": -210.59,
+   "dy": -363.22,
+   "kb": 28.9
+  },
+  "pose_watch": {
+   "file": "pose_watch.webp",
+   "w": 202,
+   "h": 411,
+   "dx": -116.52,
+   "dy": -409.84,
+   "kb": 22.7
+  },
+  "pose_watch_blink": {
+   "file": "pose_watch_blink.webp",
+   "w": 202,
+   "h": 411,
+   "dx": -116.52,
+   "dy": -409.84,
+   "kb": 22.5
+  },
+  "pull1": {
+   "file": "pull1.webp",
+   "w": 211,
+   "h": 384,
+   "dx": -93.87,
+   "dy": -386.82,
+   "kb": 23.5
+  },
+  "pull1_blink": {
+   "file": "pull1_blink.webp",
+   "w": 211,
+   "h": 384,
+   "dx": -93.87,
+   "dy": -386.82,
+   "kb": 23.4
+  },
+  "pull2": {
+   "file": "pull2.webp",
+   "w": 211,
+   "h": 386,
+   "dx": -93.87,
+   "dy": -386.82,
+   "kb": 22.1
+  },
+  "pull2_blink": {
+   "file": "pull2_blink.webp",
+   "w": 211,
+   "h": 386,
+   "dx": -93.87,
+   "dy": -386.82,
+   "kb": 21.9
+  },
+  "pull3": {
+   "file": "pull3.webp",
+   "w": 211,
+   "h": 386,
+   "dx": -93.87,
+   "dy": -386.82,
+   "kb": 23.4
+  },
+  "pull3_blink": {
+   "file": "pull3_blink.webp",
+   "w": 211,
+   "h": 386,
+   "dx": -93.87,
+   "dy": -386.82,
+   "kb": 23.2
+  },
+  "pull4": {
+   "file": "pull4.webp",
+   "w": 211,
+   "h": 387,
+   "dx": -93.87,
+   "dy": -386.82,
+   "kb": 21.4
+  },
+  "pull4_blink": {
+   "file": "pull4_blink.webp",
+   "w": 211,
+   "h": 387,
+   "dx": -93.87,
+   "dy": -386.82,
+   "kb": 21.2
+  },
+  "side": {
+   "file": "side.webp",
+   "w": 226,
+   "h": 404,
+   "dx": -112.78,
+   "dy": -398.63,
+   "kb": 20.7
+  },
+  "side_blink": {
+   "file": "side_blink.webp",
+   "w": 226,
+   "h": 404,
+   "dx": -112.78,
+   "dy": -398.63,
+   "kb": 20.5
+  },
+  "u_body": {
+   "file": "u_body.webp",
+   "w": 208,
+   "h": 216,
+   "dx": -93.75,
+   "dy": -214.88,
+   "kb": 12.0
+  },
+  "u_fall": {
+   "file": "u_fall.webp",
+   "w": 384,
+   "h": 391,
+   "dx": -198.72,
+   "dy": -387.56,
+   "kb": 31.1
+  },
+  "u_fall_blink": {
+   "file": "u_fall_blink.webp",
+   "w": 384,
+   "h": 391,
+   "dx": -198.72,
+   "dy": -387.56,
+   "kb": 31.1
+  },
+  "u_hang": {
+   "file": "u_hang.webp",
+   "w": 248,
+   "h": 392,
+   "dx": -155.29,
+   "dy": -19.74,
+   "kb": 24.8
+  },
+  "u_hang_blink": {
+   "file": "u_hang_blink.webp",
+   "w": 248,
+   "h": 392,
+   "dx": -155.29,
+   "dy": -19.74,
+   "kb": 24.7
+  },
+  "u_land": {
+   "file": "u_land.webp",
+   "w": 377,
+   "h": 295,
+   "dx": -194.77,
+   "dy": -294.13,
+   "kb": 26.0
+  },
+  "u_land_blink": {
+   "file": "u_land_blink.webp",
+   "w": 377,
+   "h": 295,
+   "dx": -194.77,
+   "dy": -294.13,
+   "kb": 25.9
+  },
+  "u_side": {
+   "file": "u_side.webp",
+   "w": 213,
+   "h": 404,
+   "dx": -68.98,
+   "dy": -401.83,
+   "kb": 22.7
+  },
+  "u_side_blink": {
+   "file": "u_side_blink.webp",
+   "w": 213,
+   "h": 404,
+   "dx": -68.98,
+   "dy": -401.83,
+   "kb": 22.5
+  },
+  "u_walk1": {
+   "file": "u_walk1.webp",
+   "w": 258,
+   "h": 402,
+   "dx": -114.54,
+   "dy": -401.83,
+   "kb": 26.3
+  },
+  "u_walk1_blink": {
+   "file": "u_walk1_blink.webp",
+   "w": 258,
+   "h": 402,
+   "dx": -114.54,
+   "dy": -401.83,
+   "kb": 26.0
+  },
+  "u_walk2": {
+   "file": "u_walk2.webp",
+   "w": 235,
+   "h": 404,
+   "dx": -92.39,
+   "dy": -401.83,
+   "kb": 24.1
+  },
+  "u_walk2_blink": {
+   "file": "u_walk2_blink.webp",
+   "w": 235,
+   "h": 404,
+   "dx": -92.39,
+   "dy": -401.83,
+   "kb": 23.8
+  },
+  "u_walk3": {
+   "file": "u_walk3.webp",
+   "w": 231,
+   "h": 402,
+   "dx": -88.59,
+   "dy": -401.83,
+   "kb": 25.4
+  },
+  "u_walk3_blink": {
+   "file": "u_walk3_blink.webp",
+   "w": 231,
+   "h": 402,
+   "dx": -88.59,
+   "dy": -401.83,
+   "kb": 25.2
+  },
+  "u_walk4": {
+   "file": "u_walk4.webp",
+   "w": 213,
+   "h": 404,
+   "dx": -68.98,
+   "dy": -401.83,
+   "kb": 22.7
+  },
+  "u_walk4_blink": {
+   "file": "u_walk4_blink.webp",
+   "w": 213,
+   "h": 404,
+   "dx": -68.98,
+   "dy": -401.83,
+   "kb": 22.5
+  },
+  "walk1": {
+   "file": "walk1.webp",
+   "w": 226,
+   "h": 404,
+   "dx": -112.78,
+   "dy": -398.63,
+   "kb": 23.2
+  },
+  "walk1_blink": {
+   "file": "walk1_blink.webp",
+   "w": 226,
+   "h": 404,
+   "dx": -112.78,
+   "dy": -398.63,
+   "kb": 23.0
+  },
+  "walk2": {
+   "file": "walk2.webp",
+   "w": 226,
+   "h": 404,
+   "dx": -112.78,
+   "dy": -398.63,
+   "kb": 21.7
+  },
+  "walk2_blink": {
+   "file": "walk2_blink.webp",
+   "w": 226,
+   "h": 404,
+   "dx": -112.78,
+   "dy": -398.63,
+   "kb": 21.5
+  },
+  "walk3": {
+   "file": "walk3.webp",
+   "w": 226,
+   "h": 404,
+   "dx": -112.78,
+   "dy": -398.63,
+   "kb": 22.8
+  },
+  "walk3_blink": {
+   "file": "walk3_blink.webp",
+   "w": 226,
+   "h": 404,
+   "dx": -112.78,
+   "dy": -398.63,
+   "kb": 22.8
+  },
+  "walk4": {
+   "file": "walk4.webp",
+   "w": 226,
+   "h": 404,
+   "dx": -112.78,
+   "dy": -398.63,
+   "kb": 21.0
+  },
+  "walk4_blink": {
+   "file": "walk4_blink.webp",
+   "w": 226,
+   "h": 404,
+   "dx": -112.78,
+   "dy": -398.63,
+   "kb": 20.7
+  }
+ }
+}
