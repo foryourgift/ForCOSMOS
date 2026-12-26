@@ -63,7 +63,7 @@ function watch() {
     notes = s.docs.map(d => ({ id: d.id, ...d.data({ serverTimestamps: "estimate" }) }));
     if (!notes.some(n => n.id === picked)) picked = notes.length ? notes[0].id : null;
     drawStars(); showNote();
-  }, e => status(why(e)));
+  }, e => status(e.code === "permission-denied" ? "Firestore 규칙이 아직 게시되지 않았어요. 콘솔의 규칙 탭을 확인해 주세요." : why(e)));
 }
 
 /* ---------- 글쓰기 */
@@ -100,6 +100,7 @@ function mode(s) {
 async function login(e) {
   e.preventDefault();
   const id = $("l-id").value.trim().toLowerCase(), pw = $("l-pw").value, name = $("l-name").value.trim(), err = t => { $("l-err").textContent = t; };
+  if (named) return name && name.length <= 12 ? named(name) : err("코드네임은 1~12자예요.");
   if (!/^[a-z0-9_]{4,20}$/.test(id)) return err("아이디는 영어 소문자, 숫자, 밑줄로 4~20자예요.");
   if (signup && pw.length < 8) return err("비밀번호를 8자 이상으로 해주세요.");
   if (signup && (!name || name.length > 12)) return err("코드네임은 1~12자예요.");
@@ -107,18 +108,28 @@ async function login(e) {
   try {
     const mail = `${id}@${ID_DOMAIN}`;
     if (signup) { newName = name; await A.createUserWithEmailAndPassword(auth, mail, pw); } else await A.signInWithEmailAndPassword(auth, mail, pw);
-    $("l-pw").value = ""; $("login").close();
+    $("l-pw").value = ""; if (!named) $("login").close();
   } catch (x) { newName = null; err(why(x)); }
   $("l-go").disabled = false;
 }
-let newName = null;
+let newName = null, named = null;
+/** 계정은 있는데 코드네임이 저장되지 않은 사람에게 코드네임만 묻는다 */
+function askName() {
+  return new Promise(ok => {
+    mode(true); $("l-title").textContent = "코드네임 정하기"; $("l-go").textContent = "정하기";
+    for (const i of ["l-id", "l-pw"]) { $(i).required = false; $(i).closest("label").hidden = true; }
+    $("l-note").hidden = $("l-switch").hidden = true; $("l-name").value = "";
+    named = name => { named = null; for (const i of ["l-id", "l-pw"]) { $(i).required = true; $(i).closest("label").hidden = false; } $("l-switch").hidden = false; $("login").close(); ok(name); };
+    if (!$("login").open) $("login").showModal();
+  });
+}
 async function changed(u) {
   user = u; profile = null; admin = banned = false;
   if (u) try {
     const ref = F.doc(db, "users", u.uid), id = u.email.split("@")[0];
     let d = await F.getDoc(ref);
-    // 가입 직후이거나, 가입하다 끊겨 정보가 없으면 만든다
-    if (!d.exists()) { await F.setDoc(ref, { id, name: newName || id.slice(0, 12), createdAt: F.serverTimestamp() }); d = await F.getDoc(ref); }
+    // 가입 직후면 정보를 만들고, 가입하다 끊겨 코드네임을 모르면 다시 묻는다
+    if (!d.exists()) { const name = newName || await askName(); if (user !== u) return; await F.setDoc(ref, { id, name, createdAt: F.serverTimestamp() }); d = await F.getDoc(ref); }
     newName = null; if (user !== u) return;
     profile = d.data(); admin = (await F.getDoc(F.doc(db, "admins", u.uid))).exists();
     banned = (await F.getDoc(F.doc(db, "bans", u.uid))).exists(); if (banned) status("관리자가 글쓰기를 막은 계정이에요. 별을 읽을 수는 있어요.");
@@ -148,6 +159,7 @@ async function start() {
   $("g-in").onclick = () => { mode(false); $("login").showModal(); };
   $("g-out").onclick = () => A.signOut(auth);
   $("l-form").onsubmit = login; $("l-switch").onclick = () => mode(!signup); $("l-close").onclick = () => $("login").close();
+  $("login").onclose = () => { if (named && !$("login").open) { named = null; A.signOut(auth).then(() => location.reload()); } };
   $("g-form").onsubmit = send; $("g-text").oninput = count;
   $("g-more").onclick = () => { limit += PAGE; watch(); };
   $("g-toggle").onclick = () => F.setDoc(F.doc(db, "settings", "site"), { open: !open }).catch(e => status(why(e)));

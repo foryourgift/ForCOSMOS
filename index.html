@@ -35,7 +35,7 @@ section{max-width:1120px;margin:auto;padding:110px 20px 60px}
 </style>
 <button id="origin" aria-label="점을 눌러 우주를 연다"></button>
 <button id="skip">건너뛰기</button>
-<button id="music" hidden aria-pressed="false">음악 켜기</button>
+<button id="music" hidden>음악 끄기</button>
 <main>
 <style>
 #hero{height:100vh;height:100svh;min-height:560px;display:grid;place-items:center;text-align:center;position:relative;max-width:none;padding:0 20px 16vh}
@@ -51,21 +51,31 @@ section{max-width:1120px;margin:auto;padding:110px 20px 60px}
 
 <style>
 #hole{position:absolute;left:50%;top:calc(max(100vh,560px)*.42);top:calc(max(100svh,560px)*.42);width:min(80vw,58vh,600px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%)}
-/* 왼쪽 칸(.art)은 나중에 LD 그림이 들어갈 자리. 폰에서는 비어 있는 동안 숨긴다 */
 #who{max-width:1200px;padding-top:200px;padding-bottom:60px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:48px}
 #who .card{padding:34px 40px 26px}
 #who h2{font-size:clamp(34px,5vw,44px)}#who h2+p{color:var(--gold);margin-top:8px}
 #who [lang=en]{font-family:"Cinzel","Song Myung",serif;white-space:nowrap}
 #who h2 [lang=en]{font-family:"Song Myung",serif;font-size:.62em;color:var(--soft);margin-left:.5em}#who p [lang=en]{letter-spacing:.1em;margin-left:.6em}
+/* 구체의 가운데는 그림의 64%, 46% 지점. 뒤에서 은은하게 빛난다 */
+.art{align-self:center;display:grid;justify-items:center}
+.float{position:relative;width:min(100%,570px);animation:float 9s ease-in-out infinite}
+.float::before{content:"";position:absolute;left:64%;top:46%;width:118%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#a77bffb0 0,#7a4df080 32%,#4b2bb03d 52%,#0000 70%);animation:glow 5.5s ease-in-out infinite}
+.float img{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 0 5px #b9a2ffa8)}
+@keyframes float{50%{transform:translateY(-10px)}}@keyframes glow{50%{opacity:.6;scale:.94}}
 .facts{margin-top:22px}
 .facts div{display:grid;grid-template-columns:5em minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid #4a3b8699}
 .facts dt{color:var(--soft)}
-@media(max-width:800px){#who{grid-template-columns:minmax(0,1fr);gap:0}.art:empty{display:none}#who .card{padding:26px 22px 14px}}
+@media(max-width:800px){#who{grid-template-columns:minmax(0,1fr);gap:96px;padding-top:110px}.float{width:min(86%,360px)}#who .card{padding:26px 22px 14px}}
 .links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
 .links a{display:flex;align-items:center;justify-content:center;min-height:50px;padding:6px 4px;border:1px solid #7c64cf;border-radius:14px;background:#24194de8;color:var(--ink);text-decoration:none;white-space:nowrap;transition:background .2s,border-color .2s}
 .links a:hover{background:#3a2a78;border-color:var(--gold)}.links .m{display:none}
 @media(max-width:800px){.links{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.links a{font-size:14px;border-radius:12px}.links .m{display:inline}.links .d{display:none}}
-.song{margin-top:14px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#05030b;aspect-ratio:16/9;min-height:200px;width:100%;display:grid;place-items:center}
+.tune{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;margin-top:14px;min-height:62px;padding:8px 16px 8px 8px;border:1px solid #7c64cf;border-radius:14px;background:#24194de8;font-size:15px;color:#d8d0f0}
+#play{flex:none;width:44px;height:44px;margin-right:6px;border-radius:50%;background:var(--gold);display:grid;place-items:center;padding:0}
+#play::before{content:"";width:14px;height:16px;margin-left:3px;background:#1a1233;clip-path:polygon(0 0,100% 50%,0 100%)}
+#play[aria-pressed=true]::before{margin-left:0;clip-path:polygon(0 0,34% 0,34% 100%,66% 100%,66% 0,100% 0,100% 100%,0 100%)}
+.song[hidden]{display:none}
+.song{margin-top:10px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#05030b;aspect-ratio:16/9;min-height:200px;width:100%;display:grid;place-items:center}
 .song iframe{width:100%;height:100%;border:0;display:block}
 #music{position:fixed;right:14px;top:14px;z-index:4;min-height:44px;padding:8px 16px;border-radius:22px;background:#171030c8;border:1px solid var(--line);font-size:14px}
 .closed #music{display:none}
@@ -73,7 +83,7 @@ section{max-width:1120px;margin:auto;padding:110px 20px 60px}
 .tools button{min-height:44px;padding:8px 16px;color:var(--soft);font-size:14px}.tools button:hover{color:var(--ink)}
 </style>
 <section id="who">
-  <div class="art"></div>
+  <div class="art"><div class="float"><img src="ld.webp" width="892" height="1212" alt="은하수가 담긴 구체를 끌어안고 앉은 백 윤" decoding="async"></div></div>
   <div><div class="card ledge"><h2>백 윤<span lang="en">Baek Yun</span></h2><p>코스모스<span lang="en">COSMOS</span></p>
     <dl class="facts">
       <div><dt>나이</dt><dd>30세</dd></div><div><dt>생일</dt><dd>1월 7일</dd></div>
@@ -87,7 +97,8 @@ section{max-width:1120px;margin:auto;padding:110px 20px 60px}
     <a href="https://share.crack.wrtn.ai/9p0l14i" target="_blank" rel="noopener"><span class="d">Themis 안내자</span><span class="m">안내자</span></a>
     <a href="https://mcnsk-archive.pages.dev/#/c/33bf3f46-dd86-80eb-b540-c128c7460e61" target="_blank" rel="noopener"><span class="d">캐릭터 아카이브</span><span class="m">아카이브</span></a>
   </nav>
-  <div class="song"><div id="player"><a href="https://youtu.be/v0Zrrp0K3Rc" target="_blank" rel="noopener">유튜브에서 테마곡 듣기</a></div></div>
+  <div class="tune"><button id="play" type="button" aria-label="테마곡 재생"></button><span lang="ja">コスモス慈悲論</span><span>(코스모스 자비론)</span></div>
+  <div class="song" hidden><div id="player"></div></div>
   </div>
 </section>
 
@@ -360,18 +371,32 @@ $("hide").onclick = e => { if (!pet.layer) return; pet.shown ? pet.hide() : pet.
 size(); requestAnimationFrame(draw); begin();
 
 
-/* ---------- 테마곡: 점을 누른 사람에게만 폭발과 함께 들려주고, 끄면 다음에도 꺼 둔다 */
-let yt = null, playing = false, muted = false;
+/* ---------- 테마곡: 프로필 아래의 재생 줄.
+   index.html 옆에 theme.mp3 가 있으면 줄만 남고, 점을 누를 때 폭발과 함께 나온다(끄면 다음에도 꺼 둔다).
+   없으면 유튜브로 튼다. 유튜브는 재생하는 동안 플레이어가 보여야 하므로 줄 아래로 펼쳤다가, 멈추면 접는다. */
+const LOUD = .45;
+let player = null, playing = false, muted = false, waiting = false;
 try { muted = localStorage.getItem("cosmos-music") === "off"; } catch {}
-function music(auto) { if (yt && !(auto && muted)) { yt.setVolume(45); yt.playVideo(); } }
-window.onYouTubeIframeAPIReady = () => {
-  const p = new YT.Player("player", { width: "100%", height: "100%", videoId: "v0Zrrp0K3Rc", playerVars: { playsinline: 1, rel: 0, loop: 1, playlist: "v0Zrrp0K3Rc" }, events: {
-    onReady: () => { yt = p; $("music").hidden = false; },
-    onStateChange: e => { playing = e.data === 1 || e.data === 3; $("music").textContent = playing ? "음악 끄기" : "음악 켜기"; $("music").setAttribute("aria-pressed", playing); },
-    onError: () => { yt = null; $("music").hidden = true; document.querySelector(".song").innerHTML = '<a href="https://youtu.be/v0Zrrp0K3Rc" target="_blank" rel="noopener">유튜브에서 테마곡 듣기</a>'; } } });
-};
-$("music").onclick = () => { muted = playing; try { localStorage.setItem("cosmos-music", muted ? "off" : "on"); } catch {} if (playing) yt.pauseVideo(); else music(); };
-{ const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; s.async = true; document.head.append(s); }
+function music(auto) { if (auto && muted) return; if (!player) waiting = auto; else if (!auto || player.auto) player.play(); }
+function heard(on) { playing = on; $("music").hidden = !on; $("play").setAttribute("aria-pressed", on); $("play").setAttribute("aria-label", on ? "테마곡 멈추기" : "테마곡 재생"); }
+function ready(p) { player = p; if (waiting && p.auto) p.play(); waiting = false; }
+$("music").onclick = $("play").onclick = () => { muted = playing; try { localStorage.setItem("cosmos-music", muted ? "off" : "on"); } catch {} if (!player) return; if (playing) player.pause(); else music(); };
+const song = document.querySelector(".song");
+function useFile() {
+  const a = new Audio("theme.mp3"); let fade; a.loop = true; a.preload = "auto"; song.remove();
+  a.onplay = () => heard(true); a.onpause = () => heard(false);
+  ready({ auto: true, pause: () => a.pause(), play: () => { clearInterval(fade); a.volume = .02; a.play().catch(() => heard(false)); fade = setInterval(() => { a.volume = Math.min(LOUD, a.volume + .03); if (a.volume >= LOUD) clearInterval(fade); }, 100); } });
+}
+function useYouTube() {
+  window.onYouTubeIframeAPIReady = () => {
+    const p = new YT.Player("player", { width: "100%", height: "100%", videoId: "v0Zrrp0K3Rc", playerVars: { playsinline: 1, rel: 0, loop: 1, playlist: "v0Zrrp0K3Rc" }, events: {
+      onReady: () => ready({ play: () => { song.hidden = false; p.setVolume(LOUD * 100); p.playVideo(); }, pause: () => { p.pauseVideo(); song.hidden = true; } }),
+      onStateChange: e => heard(e.data === 1 || e.data === 3),
+      onError: () => { player = null; heard(false); song.hidden = false; song.innerHTML = '<a href="https://youtu.be/v0Zrrp0K3Rc" target="_blank" rel="noopener">유튜브에서 테마곡 듣기</a>'; } } });
+  };
+  const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; s.async = true; document.head.append(s);
+}
+fetch("theme.mp3", { method: "HEAD" }).then(r => r.ok ? useFile() : useYouTube(), useYouTube);
 }
 </script>
 <script type="module" src="guestbook.js"></script>
