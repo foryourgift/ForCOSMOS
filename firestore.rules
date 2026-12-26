@@ -66,44 +66,44 @@ service cloud.firestore {
       allow delete: if signedIn() && (resource.data.uid == me() || isAdmin());
     }
 
-    // 갤러리와 로그 백업: 올린 글은 waits 에서 기다리고, 관리자가 확인하면 gallery 나 logs 로 옮긴다
-    match /waits/{id} {
-      allow read: if isAdmin() || (signedIn() && resource.data.uid == me());
-      allow create: if signedIn() && isOpen() && !isBanned()
-        && request.resource.data.keys().hasOnly(['kind', 'uid', 'name', 'title', 'blocks', 'n', 'thumb', 'createdAt'])
-        && request.resource.data.keys().hasAll(['kind', 'uid', 'name', 'title', 'blocks', 'n', 'thumb', 'createdAt'])
-        && request.resource.data.kind in ['gallery', 'logs']
-        && request.resource.data.uid == me()
-        && request.resource.data.name == myName()
-        && request.resource.data.title is string && request.resource.data.title.size() <= 40
-        && request.resource.data.blocks is list && request.resource.data.blocks.size() <= 12
-        && request.resource.data.n is int && request.resource.data.n >= 0 && request.resource.data.n <= 6
-        && request.resource.data.thumb is string && request.resource.data.thumb.size() <= 120000
-        && request.resource.data.createdAt == request.time
+    // 갤러리와 로그 백업: 올리면 바로 보인다. 지우기는 올린 사람과 관리자만
+    function goodPost(kind) {
+      let d = request.resource.data;
+      return signedIn() && isOpen() && !isBanned()
+        && d.keys().hasOnly(['kind', 'uid', 'name', 'title', 'blocks', 'n', 'thumb', 'createdAt', 'okAt'])
+        && d.keys().hasAll(['kind', 'uid', 'name', 'title', 'blocks', 'n', 'thumb', 'createdAt', 'okAt'])
+        && d.kind == kind && d.uid == me() && d.name == myName()
+        && d.title is string && d.title.size() <= 40
+        && d.blocks is list && d.blocks.size() <= 12
+        && d.n is int && d.n >= 0 && d.n <= 6
+        && d.thumb is string && d.thumb.size() <= 120000
+        && d.createdAt == request.time && d.okAt == request.time
         && paced();
-      allow update: if false;
-      allow delete: if signedIn() && (resource.data.uid == me() || isAdmin());
     }
     match /gallery/{id} {
       allow read: if true;
-      allow create: if isAdmin();
+      allow create: if isAdmin() || goodPost('gallery');
       allow update: if renaming();
       allow delete: if signedIn() && (resource.data.uid == me() || isAdmin());
     }
     match /logs/{id} {
       allow read: if true;
-      allow create: if isAdmin();
+      allow create: if isAdmin() || goodPost('logs');
       allow update: if renaming();
       allow delete: if signedIn() && (resource.data.uid == me() || isAdmin());
     }
-    // 그림 원본. 확인되기 전(open == false)에는 올린 사람과 관리자만 본다
+    // 확인을 받던 때에 남은 글. 관리자가 들어오면 공개로 옮겨진다
+    match /waits/{id} {
+      allow read, delete: if isAdmin();
+    }
+    // 그림 원본. 글 하나에 딸린 그림을 한 장씩 따로 둔다
     match /pics/{id} {
       allow get: if resource.data.open == true || (signedIn() && (resource.data.uid == me() || isAdmin()));
       allow list: if false;
       allow create: if signedIn()
         && request.resource.data.keys().hasOnly(['uid', 'data', 'open'])
         && request.resource.data.uid == me()
-        && request.resource.data.open == false
+        && request.resource.data.open == true
         && request.resource.data.data is string && request.resource.data.data.size() <= 900000
         && paced();
       allow update: if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['open']);

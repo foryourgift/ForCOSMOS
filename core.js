@@ -4,7 +4,7 @@ import { firebaseConfig, ID_DOMAIN } from "./firebase-config.js";
 export const $ = id => document.getElementById(id);
 const SDK = "https://www.gstatic.com/firebasejs/13.5.1/";
 /** user 로그인한 사람, profile 코드네임이 든 정보, admin 관리자인지, open 새 글을 받는지, banned 글쓰기가 막혔는지 */
-export const S = { user: null, profile: null, admin: false, open: true, banned: false, waits: 0 };
+export const S = { user: null, profile: null, admin: false, open: true, banned: false };
 export let A, F, auth, db;
 const listeners = [];
 /** 로그인이나 권한이 바뀔 때마다 불린다 */
@@ -38,7 +38,7 @@ document.body.insertAdjacentHTML("beforeend", `
   <nav><a href="index.html#who">프로필</a><a href="index.html#time">시간축</a><a href="index.html#guest">별 방명록</a><a href="gallery.html">갤러리</a><a href="logs.html">로그 백업</a></nav>
   <div id="m-account" hidden><h4 id="m-me">계정</h4><button class="item" type="button" id="m-in">로그인</button><button class="item" type="button" id="m-name">코드네임 바꾸기</button><button class="item" type="button" id="m-out">로그아웃</button></div>
   <div><h4>설정</h4><button class="item" type="button" id="m-music" hidden>테마곡 재생</button><button class="item" type="button" id="m-pet">백 윤 숨기기</button><button class="item" type="button" id="m-again" hidden>처음부터 다시 보기</button></div>
-  <div id="m-admin" hidden><h4>관리</h4><button class="item" type="button" id="m-wait">확인할 글<span></span></button><button class="item" type="button" id="m-open">새 글 받지 않기</button><h4>차단한 사람</h4><ul id="m-bans"></ul><p class="err" id="m-err"></p></div>
+  <div id="m-admin" hidden><h4>관리</h4><button class="item" type="button" id="m-open">새 글 받지 않기</button><h4>차단한 사람</h4><ul id="m-bans"></ul><p class="err" id="m-err"></p></div>
 </dialog>
 <dialog id="login" aria-labelledby="l-title"><form id="l-form"><h3 id="l-title">로그인</h3>
   <label>아이디<input id="l-id" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="20"></label>
@@ -69,11 +69,10 @@ $("m-pet").onclick = () => {
   p.shown ? p.hide() : p.show(); try { localStorage.setItem("cosmos-pet", p.shown ? "on" : "off"); } catch {} view();
 };
 $("m-open").onclick = () => F.setDoc(F.doc(db, "settings", "site"), { open: !S.open }).catch(e => { $("m-err").textContent = why(e); });
-$("m-wait").onclick = () => { location.href = S.kind === "logs" ? "logs.html#wait" : "gallery.html#wait"; if (S.kind + ".html" === here) location.reload(); };
 function view() {
   $("m-account").hidden = !auth; $("m-in").hidden = !!S.user; $("m-out").hidden = $("m-name").hidden = !S.user; $("m-name").hidden = !S.profile;
   $("m-me").textContent = S.profile ? S.profile.name + (S.admin ? " (관리자)" : "") : "계정";
-  $("m-admin").hidden = !S.admin; $("m-wait").lastChild.textContent = S.waits ? S.waits + "개" : "없음"; $("m-wait").disabled = !S.waits; $("burger").classList.toggle("new", S.admin && S.waits > 0);
+  $("m-admin").hidden = !S.admin;
   $("m-open").textContent = S.open ? "새 글 받지 않기" : "다시 새 글 받기";
   $("m-again").hidden = !site().again; $("m-music").hidden = !site().music; if (site().music) $("m-music").textContent = site().playing() ? "테마곡 멈추기" : "테마곡 재생";
   $("m-pet").textContent = window.pet && !window.pet.shown ? "백 윤 부르기" : "백 윤 숨기기";
@@ -115,7 +114,7 @@ $("l-form").onsubmit = async e => {
 };
 export let problem = "";
 async function changed(u) {
-  Object.assign(S, { user: u, profile: null, admin: false, banned: false, waits: 0 }); problem = "";
+  Object.assign(S, { user: u, profile: null, admin: false, banned: false }); problem = "";
   if (u) try {
     const ref = F.doc(db, "users", u.uid), id = u.email.split("@")[0];
     let d = await F.getDoc(ref);
@@ -127,7 +126,7 @@ async function changed(u) {
     S.profile = d.data(); S.admin = ad.exists(); S.banned = ban.exists();
     if (S.banned) problem = "관리자가 글쓰기를 막은 계정이에요. 읽을 수는 있어요.";
   } catch (e) { problem = why(e); }
-  tell(); if (S.admin) { loadBans(); countWaits(); }
+  tell(); if (S.admin) loadBans();
 }
 /** 코드네임을 바꾸고, 전에 쓴 글의 이름도 함께 바꾼다 */
 async function rename() {
@@ -146,11 +145,6 @@ export async function loadBans() {
   $("m-bans").replaceChildren(...(s.docs.length ? s.docs.map(d => { const li = el("li"); li.append(el("span", "", d.data().name), ask("차단 풀기", "정말 풀까요?", () => F.deleteDoc(d.ref).then(loadBans), t => { $("m-err").textContent = t; })); return li; }) : [el("li", "fine", "없어요")]));
 }
 export const ban = (uid, name) => F.setDoc(F.doc(db, "bans", uid), { name, at: F.serverTimestamp() }).then(loadBans);
-export async function countWaits() {
-  if (!S.admin) return;
-  const s = await F.getDocs(F.query(F.collection(db, "waits"), F.orderBy("createdAt"), F.limit(50))).catch(() => ({ docs: [] }));
-  S.waits = s.docs.length; S.kind = s.docs[0] && s.docs[0].data().kind; view();
-}
 
 /* ---------- 시작 */
 try { if (localStorage.getItem("cosmos-pet") === "off") window.petOff = true; } catch {}

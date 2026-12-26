@@ -1,6 +1,6 @@
 /* 갤러리와 로그 백업 */
 :root{color-scheme:dark;--bg:#07050f;--ink:#f4f0ff;--soft:#b9afd8;--gold:#ffd23f;--card:#171030e8;--line:#4a3b86}
-*{box-sizing:border-box;min-width:0}html{background:var(--bg)}
+*{box-sizing:border-box;min-width:0}html{background:var(--bg);overflow-x:clip}
 body{margin:0;color:var(--ink);font:16px/1.75 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
 h1,h2{font-family:"Song Myung","Nanum Myeongjo",serif;font-weight:400;line-height:1.15;margin:0}p,ul{margin:0;padding:0}a{color:var(--gold)}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -9,15 +9,14 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 .shimeji-layer canvas,.shimeji-page canvas{filter:drop-shadow(0 0 5px #b9a2ffb0)}
 main{max-width:1200px;margin:auto;padding:96px 20px 260px}
 header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}h1{font-size:clamp(34px,6vw,52px)}
-#p-status{color:var(--soft);min-height:1.75em;margin-top:8px}h2{font-size:24px;color:var(--gold);margin-bottom:16px}
-#wait{padding:22px 24px 26px;margin:12px 0 40px;border:1px solid var(--gold);border-radius:18px}
+#p-status{color:var(--soft);min-height:1.75em;margin-top:8px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:4px 4px 18px 18px}
 .post{display:block;width:100%;padding:0;text-align:left;overflow:hidden;transition:border-color .2s}.post:hover{border-color:var(--gold)}
 .thumb{display:block;position:relative}.thumb img{display:block;width:100%;height:auto}.thumb small{position:absolute;right:10px;bottom:10px;padding:1px 10px;border-radius:12px;background:#07050fd0;font-size:13px}
 .about{display:block;padding:12px 16px 14px}.about b{display:block;font:400 21px/1.35 "Song Myung",serif}.by{display:block;color:var(--soft);font-size:14px}
 .peek{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;color:#d8d0f0;font-size:15px;margin:6px 0}
 [data-kind=gallery] .posts{columns:4 230px;column-gap:16px}[data-kind=gallery] .post{break-inside:avoid;margin-bottom:16px}
-[data-kind=logs] .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:22px;align-items:start;padding-top:70px}[data-kind=logs] #waits{padding-top:0}
+[data-kind=logs] .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:22px;align-items:start;padding-top:70px}
 [data-kind=logs] .thumb{max-height:210px;overflow:hidden}
 @media(max-width:520px){[data-kind=gallery] .posts{columns:2;column-gap:10px}[data-kind=gallery] .post{margin-bottom:10px}[data-kind=gallery] .about{padding:8px 10px}.by{font-size:13px}}
 #none{color:var(--soft);padding:60px 0;text-align:center}#more{display:block;margin:28px auto 0}

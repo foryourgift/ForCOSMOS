@@ -10,7 +10,7 @@
 <style>
 :root{color-scheme:dark;--bg:#07050f;--ink:#f4f0ff;--soft:#b9afd8;--gold:#ffd23f;--card:#171030e8;--line:#4a3b86}
 *{box-sizing:border-box;min-width:0}
-html{background:var(--bg)}
+html{background:var(--bg);overflow-x:clip}
 body{margin:0;color:var(--ink);font:16px/1.75 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
 h1,h2,h3{font-family:"Song Myung","Nanum Myeongjo",serif;font-weight:400;line-height:1.15;margin:0}
 h2{font-size:clamp(32px,5vw,46px)}p,dl,dd,ol{margin:0;padding:0}a{color:var(--gold)}
@@ -39,7 +39,9 @@ section{max-width:1120px;margin:auto;padding:110px 20px 60px}
 <button id="music" hidden>음악 끄기</button>
 <main>
 <style>
-#hero{height:100vh;height:100svh;min-height:560px;display:grid;place-items:center;text-align:center;position:relative;max-width:none;padding:0 20px 16vh}
+#hero{height:100vh;height:100svh;min-height:560px;text-align:center;position:relative;max-width:none;padding:0}
+/* 글자와 단추를 검은 원과 같은 점에 맞춘다. 원은 #hole 의 자리와 크기를 그대로 따라 그린다 */
+#hero>div{position:absolute;left:0;right:0;top:calc(max(100vh,560px)*.42);top:calc(max(100svh,560px)*.42);transform:translateY(-50%)}
 #hero h1{font:500 clamp(32px,min(8.8vw,9.6vh),72px)/1 "Cinzel","Song Myung",serif;letter-spacing:.12em;margin-right:-.12em;text-shadow:0 0 30px #a98bff;
   opacity:0;filter:blur(14px);transform:scale(.7);transition:opacity 1.6s .9s,filter 1.6s .9s,transform 2s .9s cubic-bezier(.1,.7,.2,1),letter-spacing 2.2s .9s cubic-bezier(.1,.7,.2,1)}
 .closed #hero h1{letter-spacing:-.35em;transition:none}
@@ -51,7 +53,7 @@ section{max-width:1120px;margin:auto;padding:110px 20px 60px}
 <section id="hero"><div><h1>COSMOS</h1><p id="sub">THEMIS COUNCIL</p></div><button id="hole" aria-label="백 윤의 옷 갈아입히기"></button></section>
 
 <style>
-#hole{position:absolute;left:50%;top:calc(max(100vh,560px)*.42);top:calc(max(100svh,560px)*.42);width:min(80vw,58vh,600px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%)}
+#hole{position:absolute;left:50%;top:calc(max(100vh,560px)*.42);top:calc(max(100svh,560px)*.42);width:min(80vw,58vh,600px);width:min(80vw,58svh,600px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%)}
 #who{max-width:1200px;padding-top:200px;padding-bottom:60px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:48px}
 #who .card{padding:34px 40px 26px}
 #who h2{font-size:clamp(34px,5vw,44px)}#who h2+p{color:var(--gold);margin-top:8px}
@@ -60,7 +62,7 @@ section{max-width:1120px;margin:auto;padding:110px 20px 60px}
 /* 구체의 가운데는 그림의 64%, 46% 지점. 뒤에서 은은하게 빛난다 */
 .art{align-self:center;display:grid;justify-items:center}
 .float{position:relative;width:min(100%,570px);animation:float 9s ease-in-out infinite}
-.float::before{content:"";position:absolute;left:64%;top:46%;width:118%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#a77bffb0 0,#7a4df080 32%,#4b2bb03d 52%,#0000 70%);animation:glow 5.5s ease-in-out infinite}
+.float::before{content:"";position:absolute;left:64%;top:46%;width:min(118%,68vw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#a77bffb0 0,#7a4df080 32%,#4b2bb03d 52%,#0000 70%);animation:glow 5.5s ease-in-out infinite}
 .float img{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 0 5px #b9a2ffa8)}
 @keyframes float{50%{transform:translateY(-10px)}}@keyframes glow{50%{opacity:.6;scale:.94}}
 .facts{margin-top:22px}
@@ -180,7 +182,7 @@ pet.ready.catch(() => {});
 /* ---------- 하늘: 폭발로 흩어진 입자가 그대로 배경의 별이 된다 */
 const cv = $("sky"), g = cv.getContext("2d"), TAU = Math.PI * 2;
 const HUES = ["255,255,255", "255,226,140", "201,180,255", "150,170,255", "255,190,235"];
-let pull = 0, W, H, Z, stars, layers, nebula, disk, bang = null, held = 0, last = 0, still = false;
+let holeY = 300, holeR = 150, pull = 0, W, H, Z, stars, layers, nebula, disk, bang = null, held = 0, last = 0, still = false;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), out = (t, k) => 1 - Math.exp(-k * t);
 
 function cloud() {                       // 성운: 겹친 잡음에 색을 입힌다
@@ -198,6 +200,7 @@ function cloud() {                       // 성운: 겹친 잡음에 색을 입�
   x.putImageData(im, 0, 0); return c;
 }
 function size() {
+  holeY = $("hole").offsetTop; holeR = $("hole").offsetWidth / 2;
   const w = cv.clientWidth, h = cv.clientHeight; if (w === W && h === H) return;
   W = w; H = h; Z = Math.min(devicePixelRatio || 1, W < 700 ? 2 : 1.5); cv.width = W * Z; cv.height = H * Z;
   if (!stars) {
@@ -273,7 +276,7 @@ function draw(now) {
   if (!live && (calm ? still && scrollY === last : now - held < 30 && scrollY === last)) return;      // 잠잠할 때는 초당 30장
   still = true; held = now; last = scrollY; size();
   g.setTransform(Z, 0, 0, Z, 0, 0); g.fillStyle = "#000"; g.fillRect(0, 0, W, H);
-  const cx = W / 2, vh = innerHeight, cy0 = Math.max(vh, 560) * .42;
+  const cx = W / 2, vh = innerHeight, cy0 = holeY;
   if (bang === null || now < bang) {
     const t = bang === null ? 1 : clamp((bang - now) / 420, 0, 1), r = (2.2 + Math.sin(now * .002) * .7) * t;      // 점은 숨을 쉬다가, 누르면 움츠러든다
     const k = g.createRadialGradient(cx, cy0, 0, cx, cy0, r * 9 + .01); k.addColorStop(0, "rgba(255,240,200,.55)"); k.addColorStop(1, "rgba(150,110,255,0)");
@@ -312,7 +315,7 @@ function draw(now) {
     if (!calm) for (let i = 0; i < 36; i++) { const s = stars[i * 17], tw = Math.sin(now * .0016 * s.k + i * 9); if (tw > .3) { g.fillStyle = `rgba(255,255,255,${(tw - .3) * .9})`; g.beginPath(); g.arc(s.u * W, ((s.v * H - scrollY * SPEED[s.l]) % H + H) % H, s.r * 1.5, 0, TAU); g.fill(); } }
   }
   if (t > 5) { shoot(now); trails(now, false); }
-  const R0 = Math.min(W * .4, vh * .29, 300);
+  const R0 = holeR;
   hole(cx, cy, R0, t, now);
   if (t > 5) trails(now, true);          // 직접 떨어뜨린 별똥별은 틈 앞을 지나간다
   waves = waves.filter(w => now - w < 1300);
@@ -329,7 +332,7 @@ function open(skip) {
   $("sub").textContent = birthday() ? "HAPPY BIRTHDAY" : "THEMIS COUNCIL";
   bang = skip ? now - 6000 : now + 420;
   setTimeout(() => { root.classList.remove("closed"); root.classList.add("open"); }, skip ? 0 : 900);
-  birth = setTimeout(() => petOff() || pet.birth(innerWidth / 2, Math.max(innerHeight, 560) * .42), skip ? 300 : 2300);
+  birth = setTimeout(() => petOff() || pet.birth(innerWidth / 2, holeY), skip ? 300 : 2300);
 }
 function begin() { bang = null; still = false; auto = setTimeout(open, 5000); }
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
