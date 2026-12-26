@@ -32,8 +32,9 @@ function drawStars() {
   box.classList.toggle("empty", !list.length);
   $("g-more").hidden = notes.length < limit;
 }
+/** 별을 누르면 글이 열리고, 같은 별을 다시 누르면 닫힌다 */
 function pick(id) {
-  picked = id; drawStars(); showNote();
+  picked = picked === id ? null : id; drawStars(); showNote();
 }
 function showNote() {
   const i = notes.findIndex(n => n.id === picked), n = notes[i], card = $("g-note");
@@ -42,7 +43,8 @@ function showNote() {
   const head = el("p", "who"); head.append(el("b", "", n.name), el("span", "", when.toLocaleDateString("ko-KR", { year: "numeric", month: "long", day: "numeric" })));
   const row = el("div", "row");
   const move = (t, d) => { const b = el("button", "", t); b.type = "button"; b.disabled = !notes[i + d]; b.onclick = () => pick(notes[i + d].id); return b; };
-  row.append(move("이전 별", 1), move("다음 별", -1));
+  const shut = el("button", "", "닫기"); shut.type = "button"; shut.onclick = () => pick(n.id);
+  row.append(move("이전 별", 1), move("다음 별", -1), shut);
   if (user && (admin || n.uid === user.uid)) row.append(ask("별 지우기", "정말 지울까요?", () => F.deleteDoc(F.doc(db, "notes", n.id))));
   if (admin && n.uid !== user.uid) row.append(ask("작성자 차단", "정말 차단할까요?", () => F.setDoc(F.doc(db, "bans", n.uid), { name: n.name, at: F.serverTimestamp() }).then(loadBans)));
   card.replaceChildren(head, el("p", "text", n.text), row);
@@ -61,7 +63,7 @@ function watch() {
   if (stop) stop();
   stop = F.onSnapshot(F.query(F.collection(db, "notes"), F.orderBy("createdAt", "desc"), F.limit(limit)), s => {
     notes = s.docs.map(d => ({ id: d.id, ...d.data({ serverTimestamps: "estimate" }) }));
-    if (!notes.some(n => n.id === picked)) picked = notes.length ? notes[0].id : null;
+    if (!notes.some(n => n.id === picked)) picked = null;      // 누르기 전에는 아무 글도 열지 않는다
     drawStars(); showNote();
   }, e => status(e.code === "permission-denied" ? "Firestore 규칙이 아직 게시되지 않았어요. 콘솔의 규칙 탭을 확인해 주세요." : why(e)));
 }
@@ -77,7 +79,7 @@ async function send(e) {
     const w = F.writeBatch(db), ref = F.doc(F.collection(db, "notes"));
     w.set(ref, { uid: user.uid, name: profile.name, text, color, createdAt: F.serverTimestamp() });
     w.update(F.doc(db, "users", user.uid), { lastAt: F.serverTimestamp() });
-    fresh = picked = ref.id;
+    fresh = ref.id; picked = null;
     await w.commit();
     $("g-text").value = ""; count(); status("별이 떠올랐어요.");
   } catch (err) { fresh = null; status(err.code === "permission-denied" ? "별은 30초에 하나씩 띄울 수 있어요. 잠시 뒤에 다시 해주세요." : why(err)); }
