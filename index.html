@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COSMOS</title>
+<meta name="description" content="COSMOS, 백 윤 소개 사이트">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23140d2c'/%3E%3Cpath d='M16 3l2.6 10.4L29 16l-10.4 2.6L16 29l-2.6-10.4L3 16l10.4-2.6z' fill='%23ffd23f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=IBM+Plex+Sans+KR:wght@400;600&family=Song+Myung&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#07050f;--ink:#f4f0ff;--soft:#b9afd8;--gold:#ffd23f;--card:#171030e8;--line:#4a3b86}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.75 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+h1,h2,h3{font-family:"Song Myung","Nanum Myeongjo",serif;font-weight:400;line-height:1.15;margin:0}
+h2{font-size:clamp(32px,5vw,46px)}p,dl,dd,ol{margin:0;padding:0}a{color:var(--gold)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:8px}
+section{max-width:1120px;margin:auto;padding:110px 20px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px 4px 18px 18px}
+#sky{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-1;display:block}
+.closed,.closed body{overflow:hidden;height:100%}.closed main{visibility:hidden}
+.shimeji-layer canvas,.shimeji-page canvas{filter:drop-shadow(0 0 5px #b9a2ffb0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>document.documentElement.classList.add("closed")</script>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<style>
+#origin{position:fixed;inset:0;width:100%;z-index:5;display:none;touch-action:manipulation}
+.closed #origin{display:block}
+#skip{position:fixed;right:16px;bottom:20px;z-index:6;padding:10px 14px;min-height:44px;color:var(--soft);display:none}
+.closed #skip{display:block}.gone #skip{visibility:hidden}
+</style>
+<button id="origin" aria-label="점을 눌러 우주를 연다"></button>
+<button id="skip">건너뛰기</button>
+<button id="music" hidden aria-pressed="false">음악 켜기</button>
+<main>
+<style>
+#hero{height:100vh;height:100svh;min-height:560px;display:grid;place-items:center;text-align:center;position:relative;max-width:none;padding:0 20px 16vh}
+#hero h1{font:500 clamp(32px,min(8.8vw,9.6vh),72px)/1 "Cinzel","Song Myung",serif;letter-spacing:.12em;margin-right:-.12em;text-shadow:0 0 30px #a98bff;
+  opacity:0;filter:blur(14px);transform:scale(.7);transition:opacity 1.6s .9s,filter 1.6s .9s,transform 2s .9s cubic-bezier(.1,.7,.2,1),letter-spacing 2.2s .9s cubic-bezier(.1,.7,.2,1)}
+.closed #hero h1{letter-spacing:-.35em;transition:none}
+.open #hero h1{opacity:1;transform:none;filter:none}
+#hero p{font:500 clamp(13px,min(3.3vw,3vh),19px)/1.4 "Cinzel","Song Myung",serif;letter-spacing:.22em;margin:14px -.22em 0 0;color:#cfc3f5;opacity:0;transition:opacity 1.6s 2s}
+@media(max-width:700px){#hero h1{font-size:min(12vw,9.6vh)}#hero p{font-size:min(4.2vw,3.4vh);letter-spacing:.16em;margin-right:-.16em}}
+.closed #hero p{transition:none}.open #hero p{opacity:1}
+</style>
+<section id="hero"><div><h1>COSMOS</h1><p id="sub">THEMIS COUNCIL</p></div><button id="hole" aria-label="백 윤의 옷 갈아입히기"></button></section>
+
+<style>
+#hole{position:absolute;left:50%;top:calc(max(100vh,560px)*.42);top:calc(max(100svh,560px)*.42);width:min(80vw,58vh,600px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%)}
+/* 왼쪽 칸(.art)은 나중에 LD 그림이 들어갈 자리. 폰에서는 비어 있는 동안 숨긴다 */
+#who{max-width:1200px;padding-top:200px;padding-bottom:60px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:48px}
+#who .card{padding:34px 40px 26px}
+#who h2{font-size:clamp(34px,5vw,44px)}#who h2+p{color:var(--gold);margin-top:8px}
+#who [lang=en]{font-family:"Cinzel","Song Myung",serif;white-space:nowrap}
+#who h2 [lang=en]{font-family:"Song Myung",serif;font-size:.62em;color:var(--soft);margin-left:.5em}#who p [lang=en]{letter-spacing:.1em;margin-left:.6em}
+.facts{margin-top:22px}
+.facts div{display:grid;grid-template-columns:5em minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid #4a3b8699}
+.facts dt{color:var(--soft)}
+@media(max-width:800px){#who{grid-template-columns:minmax(0,1fr);gap:0}.art:empty{display:none}#who .card{padding:26px 22px 14px}}
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.links a{display:flex;align-items:center;justify-content:center;min-height:50px;padding:6px 4px;border:1px solid #7c64cf;border-radius:14px;background:#24194de8;color:var(--ink);text-decoration:none;white-space:nowrap;transition:background .2s,border-color .2s}
+.links a:hover{background:#3a2a78;border-color:var(--gold)}.links .m{display:none}
+@media(max-width:800px){.links{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.links a{font-size:14px;border-radius:12px}.links .m{display:inline}.links .d{display:none}}
+.song{margin-top:14px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#05030b;aspect-ratio:16/9;min-height:200px;width:100%;display:grid;place-items:center}
+.song iframe{width:100%;height:100%;border:0;display:block}
+#music{position:fixed;right:14px;top:14px;z-index:4;min-height:44px;padding:8px 16px;border-radius:22px;background:#171030c8;border:1px solid var(--line);font-size:14px}
+.closed #music{display:none}
+.tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.tools button{min-height:44px;padding:8px 16px;color:var(--soft);font-size:14px}.tools button:hover{color:var(--ink)}
+</style>
+<section id="who">
+  <div class="art"></div>
+  <div><div class="card ledge"><h2>백 윤<span lang="en">Baek Yun</span></h2><p>코스모스<span lang="en">COSMOS</span></p>
+    <dl class="facts">
+      <div><dt>나이</dt><dd>30세</dd></div><div><dt>생일</dt><dd>1월 7일</dd></div>
+      <div><dt>키</dt><dd>180cm</dd></div><div><dt>혈액형</dt><dd>AB형</dd></div>
+      <div><dt>소속</dt><dd>THEMIS 이사회</dd></div><div><dt>각인</dt><dd>카오스</dd></div>
+      <div><dt>MBTI</dt><dd>INTJ</dd></div>
+    </dl></div>
+  <nav class="links" aria-label="바로가기">
+    <a href="https://share.crack.wrtn.ai/38ozjkz" target="_blank" rel="noopener"><span class="d">베스탈팀</span><span class="m">베스탈</span></a>
+    <a href="https://share.crack.wrtn.ai/ezrvgo0" target="_blank" rel="noopener" aria-label="베스탈팀 성인 버전"><span class="d">베스탈팀 🔞</span><span class="m">베스탈 🔞</span></a>
+    <a href="https://share.crack.wrtn.ai/9p0l14i" target="_blank" rel="noopener"><span class="d">Themis 안내자</span><span class="m">안내자</span></a>
+    <a href="https://mcnsk-archive.pages.dev/#/c/33bf3f46-dd86-80eb-b540-c128c7460e61" target="_blank" rel="noopener"><span class="d">캐릭터 아카이브</span><span class="m">아카이브</span></a>
+  </nav>
+  <div class="song"><div id="player"><a href="https://youtu.be/v0Zrrp0K3Rc" target="_blank" rel="noopener">유튜브에서 테마곡 듣기</a></div></div>
+  </div>
+</section>
+
+<style>
+#time{max-width:1200px;padding-top:90px;padding-bottom:40px}
+#time h2{font-size:clamp(28px,4vw,38px)}#time h2 span{font:500 .5em "Cinzel",serif;letter-spacing:.14em;color:var(--soft);margin-left:.7em}
+.time{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px}
+.time li{padding-right:30px}
+.sky{position:relative;height:130px}
+.sky svg{position:absolute;left:16px;top:0;width:calc(100% + 30px);height:100%;overflow:visible}
+.sky line{stroke:#a08bf0;stroke-width:1.3;opacity:.75}
+.sky i{position:absolute;left:0;top:var(--y);width:32px;height:32px;margin-top:-16px;filter:drop-shadow(0 0 7px #b79cff)}
+.sky i::before{content:"";position:absolute;inset:0;background:#efe9ff;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%)}
+.time .now i{width:44px;height:44px;left:-6px;margin-top:-22px;filter:drop-shadow(0 0 12px var(--gold));animation:twinkle 3.2s ease-in-out infinite}.time .now i::before{background:var(--gold)}
+@keyframes twinkle{50%{transform:scale(1.18) rotate(8deg)}}
+.time small{display:block;font-size:15px;color:#b7a4ff}.time b{display:block;font:400 25px/1.3 "Song Myung","Nanum Myeongjo",serif;margin-bottom:8px}.time .now b{color:var(--gold)}
+.time p{color:#d8d0f0;font-size:15.5px;text-shadow:0 0 5px #07050f,0 0 3px #07050f}
+@media(max-width:800px){.time{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;margin-inline:-20px;padding:0 20px 14px;scrollbar-width:none}.time::-webkit-scrollbar{display:none}
+  .sky svg{width:calc(100% + 26px)}.time li{flex:0 0 68%;scroll-snap-align:start;padding-right:26px}.time li:last-child{flex-basis:78%;padding-right:0}}
+</style>
+<section id="time"><h2>시간축<span lang="en">TIMELINE</span></h2>
+  <ol class="time" tabindex="0" aria-label="시간축">
+    <li><div class="sky" style="--y:68%" aria-hidden="true"><svg><line x1="0" y1="68%" x2="100%" y2="30%"/></svg><i></i></div>
+      <small>원년</small><b>개문</b><p>전 세계 동시다발 균열 발생. 이형 출현. 극소수 인간 각성. 기존 군·경이 대응을 시도하지만 실패.</p></li>
+    <li><div class="sky" style="--y:30%" aria-hidden="true"><svg><line x1="0" y1="30%" x2="100%" y2="58%"/></svg><i></i></div>
+      <small>1~2년 차</small><b>혼란기</b><p>각국이 각성자를 자국 전력에 편입하려는 충돌. 프로토게노이 4인이 주도하여 THEMIS를 설립, 초국가적 관할권 확보.</p></li>
+    <li><div class="sky" style="--y:58%" aria-hidden="true"><svg><line x1="0" y1="58%" x2="100%" y2="26%"/></svg><i></i></div>
+      <small>3~4년 차</small><b>안정화</b><p>지부 체계 확립. 센티넬 직급, MUSE 부서 등 현행 시스템 구축. 하급 이형 침공 빈도 감소. "위기는 끝났다"는 여론 형성.</p></li>
+    <li class="now"><div class="sky" style="--y:26%" aria-hidden="true"><i></i></div>
+      <small>5~7년 차</small><b>현재</b><p>표면적 안정기. 그러나 상급 이형의 활동이 교묘해지고, 빌런 전향 사례 증가. THEMIS 내부 파벌 갈등과 시민 사회의 미세한 불안이 수면 아래에서 커지는 중.</p></li>
+  </ol>
+</section>
+
+<style>
+#guest{max-width:1200px;padding-top:80px;padding-bottom:230px}
+#guest h2{font-size:clamp(28px,4vw,38px)}
+#guest [hidden],#login [hidden]{display:none!important}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;min-height:46px;margin-top:8px;color:var(--soft)}
+#guest .btn,#login .btn{min-height:44px;padding:8px 18px;border-radius:22px;border:1px solid #7c64cf;background:#24194de8}
+#guest .main,#login .main{background:var(--gold);border-color:var(--gold);color:#1a1233}
+#g-sky{position:relative;margin:6px 0 14px}
+#g-sky.empty::after{content:"아직 떠 있는 별이 없어요. 첫 별을 띄워주세요.";position:absolute;inset:0;display:grid;place-items:center;color:var(--soft)}
+#g-sky button{position:absolute;width:44px;height:44px;margin:-22px;padding:0;display:grid;place-items:center}
+#g-sky button::before{content:"";width:var(--s);height:var(--s);background:var(--c);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);transition:transform .25s}
+#g-sky button{filter:drop-shadow(0 0 6px var(--c))}
+#g-sky button:hover::before{transform:scale(1.35)}#g-sky [aria-pressed=true]::before{transform:scale(1.9)}
+#g-sky .born{animation:born 1.4s cubic-bezier(.1,.8,.2,1)}@keyframes born{from{transform:translateY(160px) scale(.2);opacity:0}}
+.guest2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.guest2 .card{padding:22px 26px}
+.who{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}.who b{font:400 21px "Song Myung",serif;color:var(--gold)}.who span{color:var(--soft);font-size:14px}
+.text{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:4px 16px}.row button,.link{min-height:44px;padding:0;color:#c9b8ff;font-size:14px}.row button:disabled{opacity:.35;cursor:default}.warn{color:#ff9d9d!important}
+textarea,input{font:inherit;font-size:16px;width:100%;color:var(--ink);background:#0d0820;border:1px solid #5a489c;border-radius:12px;padding:11px 14px}
+textarea{resize:vertical;min-height:104px;display:block}textarea:focus,input:focus{outline:2px solid var(--gold);outline-offset:1px}
+#g-colors{display:flex;gap:2px}#g-colors button{width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%}#g-colors button[aria-pressed=true]{background:#3a2a78}
+#g-colors button::before{content:"";width:22px;height:22px;background:var(--c);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%)}
+.sendrow{display:flex;align-items:center;gap:10px;margin-top:10px}.sendrow span{margin-left:auto;font-size:14px;color:var(--soft)}
+#g-admin{margin-top:24px;padding:20px 26px}#g-admin h3,#login h3{font-family:"Song Myung",serif;font-weight:400;font-size:22px;margin-bottom:8px}#g-bans{list-style:none}
+@media(max-width:800px){.guest2{grid-template-columns:minmax(0,1fr)}.guest2 .card,#g-admin{padding:18px 20px}}
+#login{width:min(380px,calc(100vw - 32px));color:var(--ink);background:#171030;border:1px solid #7c64cf;border-radius:18px;padding:26px 26px 18px}#login::backdrop{background:#05030bcc}
+#login label{display:block;margin-top:12px;font-size:14px;color:var(--soft)}#login label input{margin-top:4px}
+#login p{font-size:14px;color:var(--soft);margin-top:12px}#l-err{color:#ff9d9d!important;min-height:1.7em}
+</style>
+<section id="guest"><h2>별 방명록</h2>
+  <div class="bar"><button id="g-in" class="btn" type="button" hidden>로그인하고 별 띄우기</button><span id="g-me"></span><button id="g-out" class="link" type="button" hidden>로그아웃</button><span id="g-status" role="status"></span></div>
+  <div id="g-sky"></div>
+  <button id="g-more" class="link" type="button" hidden>더 오래된 별 보기</button>
+  <p id="g-closed" hidden>지금은 방명록이 닫혀 있어요. 떠 있는 별은 읽을 수 있어요.</p>
+  <div class="guest2">
+    <div id="g-note" class="card" aria-live="polite" hidden></div>
+    <form id="g-form" class="card" hidden>
+      <textarea id="g-text" maxlength="200" required aria-label="남길 말" placeholder="백 윤에게 한마디"></textarea>
+      <div class="sendrow"><div id="g-colors" role="group" aria-label="별 색"><button type="button" data-c="white" style="--c:#f1ecff" aria-label="흰 별" aria-pressed="true"></button><button type="button" data-c="gold" style="--c:#ffd23f" aria-label="금색 별" aria-pressed="false"></button><button type="button" data-c="violet" style="--c:#c39bff" aria-label="보라 별" aria-pressed="false"></button><button type="button" data-c="blue" style="--c:#8fb4ff" aria-label="푸른 별" aria-pressed="false"></button></div>
+        <span id="g-count">0/200</span><button id="g-send" class="btn main">띄우기</button></div>
+    </form>
+  </div>
+  <div id="g-admin" class="card" hidden><h3>관리</h3><button id="g-toggle" class="btn" type="button">방명록 닫기</button><p style="margin-top:14px;color:var(--soft)">차단한 사람</p><ul id="g-bans" style="margin:0;padding:0"></ul></div>
+  <div class="tools"><button id="again">처음부터 다시 보기</button><button id="hide">백 윤 숨기기</button></div>
+</section>
+</main>
+<dialog id="login" aria-labelledby="l-title"><form id="l-form"><h3 id="l-title">로그인</h3>
+  <label>아이디<input id="l-id" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="20"></label>
+  <label>비밀번호<input id="l-pw" type="password" autocomplete="current-password" required></label>
+  <label id="l-namebox" hidden>코드네임<input id="l-name" maxlength="12"></label>
+  <p id="l-note" hidden>코드네임은 별에 함께 보여요. 이메일을 받지 않아서 비밀번호를 잊으면 찾아드릴 수 없어요. 다른 곳에서 쓰는 비밀번호는 쓰지 마세요.</p>
+  <p id="l-err" role="alert"></p>
+  <button id="l-go" class="btn main" style="width:100%">들어가기</button>
+  <div class="row" style="justify-content:space-between;margin-top:6px"><button id="l-switch" type="button">계정이 없어요</button><button id="l-close" type="button">닫기</button></div>
+</form></dialog>
+<script src="shimeji/shimeji.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id), root = document.documentElement;
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const pet = window.pet = Shimeji.create({ ledges: ".ledge", wait: true, special: () => birthday() ? "생일" : null });
+let preview = location.hash === "#birthday";
+/** 1월 7일. 방문한 사람의 기기 날짜를 따른다. */
+function birthday() { const d = new Date(); return preview || d.getMonth() === 0 && d.getDate() === 7; }
+pet.ready.catch(() => {});
+
+/* ---------- 하늘: 폭발로 흩어진 입자가 그대로 배경의 별이 된다 */
+const cv = $("sky"), g = cv.getContext("2d"), TAU = Math.PI * 2;
+const HUES = ["255,255,255", "255,226,140", "201,180,255", "150,170,255", "255,190,235"];
+let pull = 0, W, H, Z, stars, layers, nebula, disk, bang = null, held = 0, last = 0, still = false;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), out = (t, k) => 1 - Math.exp(-k * t);
+
+function cloud() {                       // 성운: 겹친 잡음에 색을 입힌다
+  const n = 220, c = document.createElement("canvas"); c.width = c.height = n;
+  const x = c.getContext("2d"), im = x.createImageData(n, n), seed = Array.from({ length: 4096 }, Math.random);
+  const at = (i, j) => seed[(i & 63) * 64 + (j & 63)], s = t => t * t * (3 - 2 * t);
+  const noise = (u, v) => { const i = Math.floor(u), j = Math.floor(v), a = s(u - i), b = s(v - j);
+    return (at(i, j) * (1 - a) + at(i + 1, j) * a) * (1 - b) + (at(i, j + 1) * (1 - a) + at(i + 1, j + 1) * a) * b; };
+  const fbm = (u, v) => noise(u, v) * .5 + noise(u * 2.1, v * 2.1) * .27 + noise(u * 4.3, v * 4.3) * .15 + noise(u * 9, v * 9) * .08;
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    const u = i / n * 5, v = j / n * 5, w = fbm(u + 9, v + 3), f = fbm(u + w * 2.4, v + w * 2.4), h = fbm(u * .7 + 20, v * .7 + 7);
+    const r = Math.hypot(i / n - .5, j / n - .5) * 2, a = clamp((f - .36) * 2.9, 0, 1) * clamp((1 - r) * 2.2, 0, 1), o = (j * n + i) * 4;
+    im.data[o] = 70 + 150 * h * f * 1.5; im.data[o + 1] = 38 + 60 * f * (1 - h); im.data[o + 2] = 150 + 105 * f; im.data[o + 3] = a * 215;
+  }
+  x.putImageData(im, 0, 0); return c;
+}
+function size() {
+  const w = cv.clientWidth, h = cv.clientHeight; if (w === W && h === H) return;
+  W = w; H = h; Z = Math.min(devicePixelRatio || 1, W < 700 ? 2 : 1.5); cv.width = W * Z; cv.height = H * Z;
+  if (!stars) {
+    const n = W < 700 ? 800 : 1500;
+    stars = Array.from({ length: n }, () => { const d = Math.random() ** 2;
+      return { u: Math.random(), v: Math.random(), d, r: .45 + d * 1.5, c: HUES[Math.random() < .5 ? 0 : 1 + Math.floor(Math.random() * 4)], k: 1.5 + Math.random() * 2, a: .35 + Math.random() * .65, l: d < .2 ? 0 : d < .55 ? 1 : 2 }; });
+    disk = Array.from({ length: 170 }, () => ({ a: Math.random() * TAU, q: 1.02 + Math.random() ** 2 * .5, s: .1 + Math.random() * .22, r: .5 + Math.random() * 1.2, c: HUES[Math.random() < .45 ? 1 : 2] }));
+    nebula = cloud();
+  }
+  layers = [0, 1, 2].map(l => { const c = document.createElement("canvas"); c.width = cv.width; c.height = cv.height;
+    const x = c.getContext("2d"); x.scale(Z, Z); for (const s of stars) if (s.l === l) dot(x, s, s.u * W, s.v * H); return c; });
+}
+const halos = {};
+function halo(c) {                       // 별무리는 한 번만 그려 두고 찍는다
+  if (!halos[c]) { const e = document.createElement("canvas"), x = e.getContext("2d"); e.width = e.height = 40;
+    const k = x.createRadialGradient(20, 20, 0, 20, 20, 20); k.addColorStop(0, `rgba(${c},.45)`); k.addColorStop(.35, `rgba(${c},.1)`); k.addColorStop(1, `rgba(${c},0)`); x.fillStyle = k; x.fillRect(0, 0, 40, 40); halos[c] = e; }
+  return halos[c];
+}
+function dot(x, s, px, py) {
+  x.fillStyle = `rgba(${s.c},${s.a})`; x.beginPath(); x.arc(px, py, s.r, 0, TAU); x.fill();
+  if (s.d > .86) x.drawImage(halo(s.c), px - s.r * 5, py - s.r * 5, s.r * 10, s.r * 10);
+}
+const SPEED = [.04, .1, .2];
+/* 별똥별, 별을 끌어당기는 손끝, 틈을 눌렀을 때의 물결 */
+let meteors = [], sparks = [], waves = [], nextFall = 0, hand = { x: 0, y: 0, tx: 0, ty: 0, on: 0, until: 0 };
+const rnd = (a, b) => a + Math.random() * (b - a);
+function meteor(now, x, y, front) {
+  if (calm) return;
+  const a = rnd(.55, .8), left = x > W * .5, v = rnd(620, 1050);
+  meteors.push({ front, t: now, x, y, vx: Math.cos(a) * v * (left ? -1 : 1), vy: Math.sin(a) * v, life: rnd(.8, 1.25), len: rnd(90, 190), c: HUES[Math.floor(rnd(0, 4))] });
+}
+function shoot(now) {
+  if (calm || now < nextFall) return;
+  const t = (now - bang) / 1000;
+  if (nextFall) meteor(now, rnd(-.05, 1.05) * W, rnd(-.1, .4) * H);
+  nextFall = now + (birthday() ? (t < 20 ? rnd(90, 330) : rnd(500, 1500)) : rnd(9000, 20000));      // 생일에는 쏟아진다
+}
+function trails(now, front) {
+  g.globalCompositeOperation = "lighter"; g.lineCap = "round";
+  meteors = meteors.filter(m => now - m.t < m.life * 1000);
+  for (const m of meteors) if (!!m.front === front) {
+    const q = Math.max(0, now - m.t) / 1000, x = m.x + m.vx * q, y = m.y + m.vy * q, n = Math.hypot(m.vx, m.vy), l = Math.min(m.len, n * q), a = Math.sin(q / m.life * Math.PI) ** .6;
+    const ex = x - m.vx / n * l, ey = y - m.vy / n * l, k = g.createLinearGradient(x, y, ex, ey);
+    k.addColorStop(0, `rgba(255,255,255,${a})`); k.addColorStop(.25, `rgba(${m.c},${a * .6})`); k.addColorStop(1, `rgba(${m.c},0)`);
+    g.strokeStyle = k; g.lineWidth = 2.2; g.beginPath(); g.moveTo(x, y); g.lineTo(ex, ey); g.stroke(); g.globalAlpha = a; g.drawImage(halo(m.c), x - 13, y - 13, 26, 26); g.globalAlpha = 1;
+  }
+  sparks = sparks.filter(p => now - p.t < 700);
+  if (front) for (const p of sparks) { const q = Math.max(0, now - p.t) / 700, r = 5 + 22 * out(q, 3); g.strokeStyle = `rgba(255,235,180,${1 - q})`; g.lineWidth = 1.6; for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + .4; g.beginPath(); g.moveTo(p.x + Math.cos(a) * r * .5, p.y + Math.sin(a) * r * .5); g.lineTo(p.x + Math.cos(a) * r, p.y + Math.sin(a) * r); g.stroke(); } }
+  g.globalCompositeOperation = "source-over";
+}
+/** 이름을 품은 검은 틈. 폭발이 지나간 자리에 남는다. */
+function hole(cx, cy, R, t, now) {
+  const e = calm ? 1 : clamp((t - .5) / 1.5, 0, 1), q = 1 - (1 - e) ** 3; if (q <= 0 || cy < -R * 2) return;
+  const r = R * q; g.globalCompositeOperation = "lighter";
+  let k = g.createRadialGradient(cx, cy, r * .8, cx, cy, r * 1.75);
+  k.addColorStop(0, "rgba(150,110,255,0)"); k.addColorStop(.2, `rgba(176,130,255,${.62 * q})`); k.addColorStop(.42, `rgba(110,70,220,${.24 * q})`); k.addColorStop(1, "rgba(70,40,170,0)");
+  g.fillStyle = k; g.fillRect(cx - r * 1.8, cy - r * 1.8, r * 3.6, r * 3.6);
+  g.globalCompositeOperation = "source-over"; g.fillStyle = "#05030b"; g.beginPath(); g.arc(cx, cy, r, 0, TAU); g.fill();
+  g.globalCompositeOperation = "lighter";
+  const turn = now * .00012;
+  for (const [w, a] of [[9, .12], [4, .3], [1.4, .9]]) {
+    k = g.createConicGradient(turn, cx, cy); k.addColorStop(0, `rgba(255,226,150,${a * q})`); k.addColorStop(.3, `rgba(170,130,255,${a * .7 * q})`); k.addColorStop(.6, `rgba(120,140,255,${a * .5 * q})`); k.addColorStop(1, `rgba(255,226,150,${a * q})`);
+    g.strokeStyle = k; g.lineWidth = w; g.beginPath(); g.arc(cx, cy, r, 0, TAU); g.stroke();
+  }
+  for (const p of disk) { const a = p.a + now * .001 * p.s / p.q; g.fillStyle = `rgba(${p.c},${.75 * q * (1.6 - p.q)})`; g.beginPath(); g.arc(cx + Math.cos(a) * r * p.q, cy + Math.sin(a) * r * p.q, p.r, 0, TAU); g.fill(); }
+  g.globalCompositeOperation = "source-over";
+}
+function draw(now) {
+  requestAnimationFrame(draw);
+  const want = !calm && (hand.on === 2 || now < hand.until) ? 1 : 0; pull += (want - pull) * .09; if (pull < .004) pull = 0;
+  hand.x += (hand.tx - hand.x) * .16; hand.y += (hand.ty - hand.y) * .16;
+  const live = bang === null || now - bang < 5200 || meteors.length || sparks.length || waves.length || pull > 0;
+  if (!live && (calm ? still && scrollY === last : now - held < 30 && scrollY === last)) return;      // 잠잠할 때는 초당 30장
+  still = true; held = now; last = scrollY; size();
+  g.setTransform(Z, 0, 0, Z, 0, 0); g.fillStyle = "#000"; g.fillRect(0, 0, W, H);
+  const cx = W / 2, vh = innerHeight, cy0 = Math.max(vh, 560) * .42;
+  if (bang === null || now < bang) {
+    const t = bang === null ? 1 : clamp((bang - now) / 420, 0, 1), r = (2.2 + Math.sin(now * .002) * .7) * t;      // 점은 숨을 쉬다가, 누르면 움츠러든다
+    const k = g.createRadialGradient(cx, cy0, 0, cx, cy0, r * 9 + .01); k.addColorStop(0, "rgba(255,240,200,.55)"); k.addColorStop(1, "rgba(150,110,255,0)");
+    g.fillStyle = k; g.fillRect(cx - 40, cy0 - 40, 80, 80); g.fillStyle = "#fff"; g.beginPath(); g.arc(cx, cy0, r, 0, TAU); g.fill(); return;
+  }
+  const t = (now - bang) / 1000, cy = cy0 - scrollY, big = Math.max(W, H);
+  g.fillStyle = "#07050f"; g.globalAlpha = clamp(t, 0, 1); g.fillRect(0, 0, W, H);
+  const n = big * 1.5 * (.04 + .96 * out(t, 1.5)), drift = scrollY * .05;
+  g.save(); g.globalAlpha = clamp(t * 1.4, 0, 1) * (1 - .62 * clamp(scrollY / vh, 0, 1)); g.translate(cx, H * .47 - drift % (H * .3)); g.rotate(.35 * Math.exp(-t * .8) + now * .000004); g.drawImage(nebula, -n / 2, -n / 2, n, n); g.restore(); g.globalAlpha = 1;
+  if (t < 5) {
+    g.lineCap = "round";
+    for (const s of stars) {
+      const e = out(t, s.k), b = out(Math.max(0, t - .045), s.k), fx = s.u * W - cx, fy = s.v * H - cy0, off = scrollY * SPEED[s.l];
+      const x = cx + fx * e, y = cy0 + fy * e - off;
+      if (t < 1.8) { g.strokeStyle = `rgba(${t < .5 ? "255,245,220" : s.c},${s.a})`; g.lineWidth = s.r * 1.5; g.beginPath(); g.moveTo(cx + fx * b, cy0 + fy * b - off); g.lineTo(x, y); g.stroke(); }
+      else dot(g, s, x, (y + H * 9) % H);
+    }
+    // 바깥으로 날아가 버리는 불티와 충격파
+    g.globalCompositeOperation = "lighter";
+    if (t < 2.2) for (let i = 0; i < 260; i++) {
+      const a = i * 2.39996, v = .35 + (i * 7919 % 100) / 70, e = out(t, 1.7) * v * big, l = Math.exp(-t * 2.4) * 120 * v;
+      g.strokeStyle = `rgba(${i % 3 ? "255,214,130" : "196,150,255"},${clamp(1.1 - t / 2, 0, 1)})`; g.lineWidth = 1 + 2 * Math.exp(-t * 2);
+      g.beginPath(); g.moveTo(cx + Math.cos(a) * e, cy + Math.sin(a) * e); g.lineTo(cx + Math.cos(a) * (e + l), cy + Math.sin(a) * (e + l)); g.stroke();
+    }
+    for (const [d, c] of [[0, "255,240,205"], [.22, "180,140,255"]]) { const q = t - d; if (q > 0 && q < 2) {
+      g.strokeStyle = `rgba(${c},${.8 * (1 - q / 2)})`; g.lineWidth = 26 * Math.exp(-q * 2) + 1; g.beginPath(); g.arc(cx, cy, big * .95 * out(q, 1.5), 0, TAU); g.stroke(); } }
+    const f = Math.exp(-t * 2.6), R = big * (.12 + t * .9);
+    const k = g.createRadialGradient(cx, cy, 0, cx, cy, R); k.addColorStop(0, `rgba(255,252,240,${f})`); k.addColorStop(.35, `rgba(255,214,140,${f * .75})`); k.addColorStop(.7, `rgba(150,90,255,${f * .5})`); k.addColorStop(1, "rgba(80,40,200,0)");
+    g.fillStyle = k; g.fillRect(0, 0, W, H); g.globalCompositeOperation = "source-over";
+  } else {
+    if (pull > 0) for (const s of stars) {
+      let x = s.u * W, y = ((s.v * H - scrollY * SPEED[s.l]) % H + H) % H; const dx = hand.x - x, dy = hand.y - y, d = Math.hypot(dx, dy);
+      if (d < 170 && d > 1) { const f = pull * (1 - d / 170) ** 1.3 * Math.min(d * .8, 62) / d; x += dx * f; y += dy * f; }
+      dot(g, s, x, y);
+    } else layers.forEach((c, l) => { const y = -(scrollY * SPEED[l] % H); g.drawImage(c, 0, y, W, H); if (y < 0) g.drawImage(c, 0, y + H, W, H); });
+    if (!calm) for (let i = 0; i < 36; i++) { const s = stars[i * 17], tw = Math.sin(now * .0016 * s.k + i * 9); if (tw > .3) { g.fillStyle = `rgba(255,255,255,${(tw - .3) * .9})`; g.beginPath(); g.arc(s.u * W, ((s.v * H - scrollY * SPEED[s.l]) % H + H) % H, s.r * 1.5, 0, TAU); g.fill(); } }
+  }
+  if (t > 5) { shoot(now); trails(now, false); }
+  const R0 = Math.min(W * .4, vh * .29, 300);
+  hole(cx, cy, R0, t, now);
+  if (t > 5) trails(now, true);          // 직접 떨어뜨린 별똥별은 틈 앞을 지나간다
+  waves = waves.filter(w => now - w < 1300);
+  for (const w of waves) { const q = Math.max(0, now - w) / 1300; g.strokeStyle = `rgba(214,186,255,${(1 - q) ** 1.5})`; g.lineWidth = 7 * (1 - q) + .5; g.beginPath(); g.arc(cx, cy, R0 * (1 + 1.1 * out(q, 2.4)), 0, TAU); g.stroke(); }
+}
+
+/* ---------- 시작 */
+let auto, birth;
+function open(skip) {
+  if (bang !== null) return;
+  clearTimeout(auto); root.classList.add("gone");
+  const now = performance.now(); skip = skip || calm; nextFall = 0; meteors = [];
+  $("sub").textContent = birthday() ? "HAPPY BIRTHDAY" : "THEMIS COUNCIL";
+  bang = skip ? now - 6000 : now + 420;
+  setTimeout(() => { root.classList.remove("closed"); root.classList.add("open"); }, skip ? 0 : 900);
+  birth = setTimeout(() => pet.birth(innerWidth / 2, Math.max(innerHeight, 560) * .42), skip ? 300 : 2300);
+}
+function begin() { bang = null; still = false; auto = setTimeout(open, 5000); }
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+$("origin").onclick = () => { open(); music(true); }; $("skip").onclick = () => open(true);
+$("hole").onclick = () => { if (!calm) waves.push(performance.now()); pet.change(); };
+addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; if (!hand.on) { hand.x = e.clientX; hand.y = e.clientY; } hand.on = 2; hand.tx = e.clientX; hand.ty = e.clientY; hand.until = 0; }, { passive: true });
+root.addEventListener("mouseleave", () => { hand.on = 0; });
+addEventListener("click", e => {                        // 빈 하늘을 누르면 별똥별 하나
+  if (bang === null || performance.now() - bang < 5000 || e.target.closest("a,button,input,textarea,dialog,.card,.song,.time li p") || pet.layer && pet.onBody(e.clientX, e.clientY)) return;
+  const now = performance.now(); sparks.push({ t: now, x: e.clientX, y: e.clientY }); meteor(now, e.clientX, e.clientY, true);
+  if (!hand.on) { hand.x = hand.tx = e.clientX; hand.y = hand.ty = e.clientY; hand.until = now + 900; }
+});
+$("again").onclick = () => {
+  clearTimeout(birth); if (pet.layer) { pet.setMode("idle"); pet.hide(); } pet.born = null; $("hide").textContent = "백 윤 숨기기";
+  scrollTo({ top: 0, behavior: "instant" }); root.classList.remove("open", "gone"); root.classList.add("closed"); begin(); $("origin").focus({ preventScroll: true });
+};
+$("hide").onclick = e => { if (!pet.layer) return; pet.shown ? pet.hide() : pet.show(); e.target.textContent = pet.shown ? "백 윤 숨기기" : "백 윤 부르기"; };
+size(); requestAnimationFrame(draw); begin();
+
+
+/* ---------- 테마곡: 점을 누른 사람에게만 폭발과 함께 들려주고, 끄면 다음에도 꺼 둔다 */
+let yt = null, playing = false, muted = false;
+try { muted = localStorage.getItem("cosmos-music") === "off"; } catch {}
+function music(auto) { if (yt && !(auto && muted)) { yt.setVolume(45); yt.playVideo(); } }
+window.onYouTubeIframeAPIReady = () => {
+  const p = new YT.Player("player", { width: "100%", height: "100%", videoId: "v0Zrrp0K3Rc", playerVars: { playsinline: 1, rel: 0, loop: 1, playlist: "v0Zrrp0K3Rc" }, events: {
+    onReady: () => { yt = p; $("music").hidden = false; },
+    onStateChange: e => { playing = e.data === 1 || e.data === 3; $("music").textContent = playing ? "음악 끄기" : "음악 켜기"; $("music").setAttribute("aria-pressed", playing); },
+    onError: () => { yt = null; $("music").hidden = true; document.querySelector(".song").innerHTML = '<a href="https://youtu.be/v0Zrrp0K3Rc" target="_blank" rel="noopener">유튜브에서 테마곡 듣기</a>'; } } });
+};
+$("music").onclick = () => { muted = playing; try { localStorage.setItem("cosmos-music", muted ? "off" : "on"); } catch {} if (playing) yt.pauseVideo(); else music(); };
+{ const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; s.async = true; document.head.append(s); }
+}
+</script>
+<script type="module" src="guestbook.js"></script>
+</body>
+</html>

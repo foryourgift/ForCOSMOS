@@ -1,0 +1,65 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn()  { return request.auth != null; }
+    function me()        { return request.auth.uid; }
+    function isAdmin()   { return signedIn() && exists(/databases/$(database)/documents/admins/$(me())); }
+    function isBanned()  { return exists(/databases/$(database)/documents/bans/$(me())); }
+    function isOpen()    { return !exists(/databases/$(database)/documents/settings/site)
+                               || get(/databases/$(database)/documents/settings/site).data.open == true; }
+
+    // 관리자 명단. 콘솔에서만 넣을 수 있고, 사이트에서는 아무도 바꿀 수 없다.
+    match /admins/{uid} {
+      allow get: if signedIn() && me() == uid;
+      allow list, write: if false;
+    }
+
+    // 계정 정보
+    match /users/{uid} {
+      allow get: if signedIn() && (me() == uid || isAdmin());
+      allow list: if isAdmin();
+      allow create: if signedIn() && me() == uid
+        && request.resource.data.keys().hasOnly(['id', 'name', 'createdAt'])
+        && request.resource.data.keys().hasAll(['id', 'name', 'createdAt'])
+        && request.resource.data.id == request.auth.token.email.split('@')[0]
+        && request.resource.data.name is string
+        && request.resource.data.name.trim().size() > 0
+        && request.resource.data.name.size() <= 12
+        && request.resource.data.createdAt == request.time;
+      // 글을 쓸 때 마지막 작성 시각만 고칠 수 있다. 30초에 한 번.
+      allow update: if signedIn() && me() == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastAt'])
+        && request.resource.data.lastAt == request.time
+        && request.time > resource.data.get('lastAt', timestamp.date(2020, 1, 1)) + duration.value(30, 's');
+      allow delete: if false;
+    }
+
+    // 별 방명록
+    match /notes/{id} {
+      allow read: if true;
+      allow create: if signedIn() && isOpen() && !isBanned()
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'text', 'color', 'createdAt'])
+        && request.resource.data.keys().hasAll(['uid', 'name', 'text', 'color', 'createdAt'])
+        && request.resource.data.uid == me()
+        && request.resource.data.name == get(/databases/$(database)/documents/users/$(me())).data.name
+        && request.resource.data.text is string
+        && request.resource.data.text.trim().size() > 0
+        && request.resource.data.text.size() <= 200
+        && request.resource.data.color in ['white', 'gold', 'violet', 'blue']
+        && request.resource.data.createdAt == request.time
+        && getAfter(/databases/$(database)/documents/users/$(me())).data.lastAt == request.time;
+      allow update: if false;
+      allow delete: if signedIn() && (resource.data.uid == me() || isAdmin());
+    }
+
+    // 차단 목록과 방명록 여닫기는 관리자만
+    match /bans/{uid} {
+      allow get: if signedIn() && (me() == uid || isAdmin());
+      allow list, write: if isAdmin();
+    }
+    match /settings/site {
+      allow get: if true;
+      allow write: if isAdmin();
+    }
+  }
+}
