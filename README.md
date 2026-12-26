@@ -14,6 +14,7 @@
 | `site.css` | 메뉴, 창, 단추의 모양 |
 | `firebase-config.js` | Firebase 연결 값(forcosmos-b79c7, 채워져 있음) |
 | `firestore.rules` | **Firebase 콘솔에 붙여넣을 곳.** 보안 규칙 |
+| `og.jpg` | 링크를 공유할 때 카드에 뜨는 그림 |
 | `ld.webp` | 프로필 왼쪽의 LD 그림 |
 | `shimeji/` | 시메지(움직임, 그림, 대사) |
 
@@ -61,5 +62,6 @@
 
 - 아이디는 `아이디@cosmos.local`로 바뀌어 저장됩니다. 가입자가 생긴 뒤 `ID_DOMAIN`을 바꾸면 기존 계정이 로그인하지 못합니다.
 - 진짜 메일이 아니라서 비밀번호를 잊으면 재설정 메일을 보낼 수 없습니다.
+- 링크 카드에는 사이트 주소가 들어 있습니다. 저장소 이름을 바꾸면 `index.html`, `gallery.html`, `logs.html` 위쪽의 주소도 바꿔야 합니다.
 - 생일 연출은 1월 7일에 자동으로 나옵니다. 미리 보려면 주소 끝에 `#birthday`를 붙입니다.
 - `index.html`을 더블클릭해서 열면 그림과 방명록이 나오지 않습니다. GitHub Pages 주소로 확인하세요.
