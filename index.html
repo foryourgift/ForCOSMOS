@@ -24,6 +24,7 @@ section{max-width:1120px;margin:auto;padding:110px 20px 60px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script>document.documentElement.classList.add("closed")</script>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -79,8 +80,6 @@ section{max-width:1120px;margin:auto;padding:110px 20px 60px}
 .song iframe{width:100%;height:100%;border:0;display:block}
 #music{position:fixed;right:14px;top:14px;z-index:4;min-height:44px;padding:8px 16px;border-radius:22px;background:#171030c8;border:1px solid var(--line);font-size:14px}
 .closed #music{display:none}
-.tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
-.tools button{min-height:44px;padding:8px 16px;color:var(--soft);font-size:14px}.tools button:hover{color:var(--ink)}
 </style>
 <section id="who">
   <div class="art"><div class="float"><img src="ld.webp" width="892" height="1212" alt="은하수가 담긴 구체를 끌어안고 앉은 백 윤" decoding="async"></div></div>
@@ -135,10 +134,7 @@ section{max-width:1120px;margin:auto;padding:110px 20px 60px}
 <style>
 #guest{max-width:1200px;padding-top:80px;padding-bottom:230px}
 #guest h2{font-size:clamp(28px,4vw,38px)}
-#guest [hidden],#login [hidden]{display:none!important}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;min-height:46px;margin-top:8px;color:var(--soft)}
-#guest .btn,#login .btn{min-height:44px;padding:8px 18px;border-radius:22px;border:1px solid #7c64cf;background:#24194de8}
-#guest .main,#login .main{background:var(--gold);border-color:var(--gold);color:#1a1233}
 #g-sky{position:relative;margin:6px 0 14px}
 #g-sky.empty::after{content:"아직 떠 있는 별이 없어요. 첫 별을 띄워주세요.";position:absolute;inset:0;display:grid;place-items:center;color:var(--soft)}
 #g-sky button{position:absolute;width:44px;height:44px;margin:-22px;padding:0;display:grid;place-items:center}
@@ -150,20 +146,13 @@ section{max-width:1120px;margin:auto;padding:110px 20px 60px}
 .guest2 .card{padding:22px 26px}@media(min-width:801px){#g-note{order:2}}
 .who{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}.who b{font:400 21px "Song Myung",serif;color:var(--gold)}.who span{color:var(--soft);font-size:14px}
 .text{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 12px}
-.row{display:flex;flex-wrap:wrap;gap:4px 16px}.row button,.link{min-height:44px;padding:0;color:#c9b8ff;font-size:14px}.row button:disabled{opacity:.35;cursor:default}.warn{color:#ff9d9d!important}
-textarea,input{font:inherit;font-size:16px;width:100%;color:var(--ink);background:#0d0820;border:1px solid #5a489c;border-radius:12px;padding:11px 14px}
-textarea{resize:vertical;min-height:104px;display:block}textarea:focus,input:focus{outline:2px solid var(--gold);outline-offset:1px}
 #g-colors{display:flex;gap:2px}#g-colors button{width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%}#g-colors button[aria-pressed=true]{background:#3a2a78}
 #g-colors button::before{content:"";width:22px;height:22px;background:var(--c);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%)}
 .sendrow{display:flex;align-items:center;gap:10px;margin-top:10px}.sendrow span{margin-left:auto;font-size:14px;color:var(--soft)}
-#g-admin{margin-top:24px;padding:20px 26px}#g-admin h3,#login h3{font-family:"Song Myung",serif;font-weight:400;font-size:22px;margin-bottom:8px}#g-bans{list-style:none}
-@media(max-width:800px){.guest2{grid-template-columns:minmax(0,1fr)}.guest2 .card,#g-admin{padding:18px 20px}}
-#login{width:min(380px,calc(100vw - 32px));color:var(--ink);background:#171030;border:1px solid #7c64cf;border-radius:18px;padding:26px 26px 18px}#login::backdrop{background:#05030bcc}
-#login label{display:block;margin-top:12px;font-size:14px;color:var(--soft)}#login label input{margin-top:4px}
-#login p{font-size:14px;color:var(--soft);margin-top:12px}#l-err{color:#ff9d9d!important;min-height:1.7em}
+@media(max-width:800px){.guest2{grid-template-columns:minmax(0,1fr)}.guest2 .card{padding:18px 20px}}
 </style>
 <section id="guest"><h2>별 방명록</h2>
-  <div class="bar"><button id="g-in" class="btn" type="button" hidden>로그인하고 별 띄우기</button><span id="g-me"></span><button id="g-out" class="link" type="button" hidden>로그아웃</button><span id="g-status" role="status"></span></div>
+  <div class="bar"><button id="g-in" class="btn" type="button" hidden>로그인하고 별 띄우기</button><span id="g-me"></span><span id="g-status" role="status"></span></div>
   <div id="g-sky"></div>
   <button id="g-more" class="link" type="button" hidden>더 오래된 별 보기</button>
   <p id="g-closed" hidden>지금은 방명록이 닫혀 있어요. 떠 있는 별은 읽을 수 있어요.</p>
@@ -175,19 +164,8 @@ textarea{resize:vertical;min-height:104px;display:block}textarea:focus,input:foc
         <span id="g-count">0/200</span><button id="g-send" class="btn main">띄우기</button></div>
     </form>
   </div>
-  <div id="g-admin" class="card" hidden><h3>관리</h3><button id="g-toggle" class="btn" type="button">방명록 닫기</button><p style="margin-top:14px;color:var(--soft)">차단한 사람</p><ul id="g-bans" style="margin:0;padding:0"></ul></div>
-  <div class="tools"><button id="again">처음부터 다시 보기</button><button id="hide">백 윤 숨기기</button></div>
 </section>
 </main>
-<dialog id="login" aria-labelledby="l-title"><form id="l-form"><h3 id="l-title">로그인</h3>
-  <label>아이디<input id="l-id" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="20"></label>
-  <label>비밀번호<input id="l-pw" type="password" autocomplete="current-password" required></label>
-  <label id="l-namebox" hidden>코드네임<input id="l-name" maxlength="12"></label>
-  <p id="l-note" hidden>코드네임은 별에 함께 보여요. 이메일을 받지 않아서 비밀번호를 잊으면 찾아드릴 수 없어요. 다른 곳에서 쓰는 비밀번호는 쓰지 마세요.</p>
-  <p id="l-err" role="alert"></p>
-  <button id="l-go" class="btn main" style="width:100%">들어가기</button>
-  <div class="row" style="justify-content:space-between;margin-top:6px"><button id="l-switch" type="button">계정이 없어요</button><button id="l-close" type="button">닫기</button></div>
-</form></dialog>
 <script src="shimeji/shimeji.js"></script>
 <script>
 {
@@ -343,6 +321,7 @@ function draw(now) {
 
 /* ---------- 시작 */
 let auto, birth;
+function petOff() { try { return localStorage.getItem("cosmos-pet") === "off"; } catch { return false; } }
 function open(skip) {
   if (bang !== null) return;
   clearTimeout(auto); root.classList.add("gone");
@@ -350,7 +329,7 @@ function open(skip) {
   $("sub").textContent = birthday() ? "HAPPY BIRTHDAY" : "THEMIS COUNCIL";
   bang = skip ? now - 6000 : now + 420;
   setTimeout(() => { root.classList.remove("closed"); root.classList.add("open"); }, skip ? 0 : 900);
-  birth = setTimeout(() => pet.birth(innerWidth / 2, Math.max(innerHeight, 560) * .42), skip ? 300 : 2300);
+  birth = setTimeout(() => petOff() || pet.birth(innerWidth / 2, Math.max(innerHeight, 560) * .42), skip ? 300 : 2300);
 }
 function begin() { bang = null; still = false; auto = setTimeout(open, 5000); }
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
@@ -363,12 +342,15 @@ addEventListener("click", e => {                        // 빈 하늘을 누르�
   const now = performance.now(); sparks.push({ t: now, x: e.clientX, y: e.clientY }); meteor(now, e.clientX, e.clientY, true);
   if (!hand.on) { hand.x = hand.tx = e.clientX; hand.y = hand.ty = e.clientY; hand.until = now + 900; }
 });
-$("again").onclick = () => {
-  clearTimeout(birth); if (pet.layer) { pet.setMode("idle"); pet.hide(); } pet.born = null; $("hide").textContent = "백 윤 숨기기";
+function again() {
+  clearTimeout(birth); if (pet.layer) { pet.setMode("idle"); pet.hide(); } pet.born = null;
+  if (location.hash) history.replaceState(null, "", location.pathname + (preview ? "#birthday" : ""));
   scrollTo({ top: 0, behavior: "instant" }); root.classList.remove("open", "gone"); root.classList.add("closed"); begin(); $("origin").focus({ preventScroll: true });
-};
-$("hide").onclick = e => { if (!pet.layer) return; pet.shown ? pet.hide() : pet.show(); e.target.textContent = pet.shown ? "백 윤 숨기기" : "백 윤 부르기"; };
+}
 size(); requestAnimationFrame(draw); begin();
+// 다른 페이지의 메뉴에서 바로 찾아온 사람에게는 도입부를 건너뛰고 그 자리를 보여준다
+const goal = ["who", "time", "guest"].find(h => location.hash === "#" + h);
+if (goal) { open(true); setTimeout(() => $(goal).scrollIntoView(), 60); }
 
 
 /* ---------- 테마곡: 프로필 아래의 재생 줄.
@@ -396,6 +378,7 @@ function useYouTube() {
   };
   const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; s.async = true; document.head.append(s);
 }
+window.cosmos = { again, music: () => $("play").click(), playing: () => playing };      // 왼쪽 위 메뉴(core.js)가 쓴다
 fetch("theme.mp3", { method: "HEAD" }).then(r => r.ok ? useFile() : useYouTube(), useYouTube);
 }
 </script>

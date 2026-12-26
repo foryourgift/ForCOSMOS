@@ -8,6 +8,20 @@ service cloud.firestore {
     function isOpen()    { return !exists(/databases/$(database)/documents/settings/site)
                                || get(/databases/$(database)/documents/settings/site).data.open == true; }
 
+    // 코드네임: 1~12자, 로그인 아이디와 같으면 안 된다
+    function goodName(name, id) {
+      return name is string && name.trim().size() > 0 && name.size() <= 12 && name.lower() != id.lower();
+    }
+    function myName()    { return get(/databases/$(database)/documents/users/$(me())).data.name; }
+    // 이번 저장에서 내 마지막 작성 시각도 함께 고쳤는지. 30초 간격은 users 규칙이 지킨다
+    function paced()     { return getAfter(/databases/$(database)/documents/users/$(me())).data.lastAt == request.time; }
+    // 내 글의 이름을 지금 코드네임으로 맞추는 것만 허락한다
+    function renaming()  {
+      return signedIn() && resource.data.uid == me()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name'])
+        && request.resource.data.name == myName();
+    }
+
     // 관리자 명단. 콘솔에서만 넣을 수 있고, 사이트에서는 아무도 바꿀 수 없다.
     match /admins/{uid} {
       allow get: if signedIn() && me() == uid;
@@ -19,18 +33,18 @@ service cloud.firestore {
       allow get: if signedIn() && (me() == uid || isAdmin());
       allow list: if isAdmin();
       allow create: if signedIn() && me() == uid
+        && goodName(request.resource.data.name, request.resource.data.id)
         && request.resource.data.keys().hasOnly(['id', 'name', 'createdAt'])
         && request.resource.data.keys().hasAll(['id', 'name', 'createdAt'])
         && request.resource.data.id == request.auth.token.email.split('@')[0]
-        && request.resource.data.name is string
-        && request.resource.data.name.trim().size() > 0
-        && request.resource.data.name.size() <= 12
         && request.resource.data.createdAt == request.time;
-      // 글을 쓸 때 마지막 작성 시각만 고칠 수 있다. 30초에 한 번.
-      allow update: if signedIn() && me() == uid
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastAt'])
-        && request.resource.data.lastAt == request.time
-        && request.time > resource.data.get('lastAt', timestamp.date(2020, 1, 1)) + duration.value(30, 's');
+      // 글을 쓸 때 마지막 작성 시각을 고치거나(30초에 한 번), 코드네임을 바꿀 수 있다. 차단된 사람은 둘 다 못 한다.
+      allow update: if signedIn() && me() == uid && !isBanned() && (
+        (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastAt'])
+          && request.resource.data.lastAt == request.time
+          && request.time > resource.data.get('lastAt', timestamp.date(2020, 1, 1)) + duration.value(30, 's'))
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name'])
+          && goodName(request.resource.data.name, resource.data.id)));
       allow delete: if false;
     }
 
@@ -41,14 +55,58 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['uid', 'name', 'text', 'color', 'createdAt'])
         && request.resource.data.keys().hasAll(['uid', 'name', 'text', 'color', 'createdAt'])
         && request.resource.data.uid == me()
-        && request.resource.data.name == get(/databases/$(database)/documents/users/$(me())).data.name
+        && request.resource.data.name == myName()
         && request.resource.data.text is string
         && request.resource.data.text.trim().size() > 0
         && request.resource.data.text.size() <= 200
         && request.resource.data.color in ['white', 'gold', 'violet', 'blue']
         && request.resource.data.createdAt == request.time
-        && getAfter(/databases/$(database)/documents/users/$(me())).data.lastAt == request.time;
+        && paced();
+      allow update: if renaming();
+      allow delete: if signedIn() && (resource.data.uid == me() || isAdmin());
+    }
+
+    // 갤러리와 로그 백업: 올린 글은 waits 에서 기다리고, 관리자가 확인하면 gallery 나 logs 로 옮긴다
+    match /waits/{id} {
+      allow read: if isAdmin() || (signedIn() && resource.data.uid == me());
+      allow create: if signedIn() && isOpen() && !isBanned()
+        && request.resource.data.keys().hasOnly(['kind', 'uid', 'name', 'title', 'blocks', 'n', 'thumb', 'createdAt'])
+        && request.resource.data.keys().hasAll(['kind', 'uid', 'name', 'title', 'blocks', 'n', 'thumb', 'createdAt'])
+        && request.resource.data.kind in ['gallery', 'logs']
+        && request.resource.data.uid == me()
+        && request.resource.data.name == myName()
+        && request.resource.data.title is string && request.resource.data.title.size() <= 40
+        && request.resource.data.blocks is list && request.resource.data.blocks.size() <= 12
+        && request.resource.data.n is int && request.resource.data.n >= 0 && request.resource.data.n <= 6
+        && request.resource.data.thumb is string && request.resource.data.thumb.size() <= 120000
+        && request.resource.data.createdAt == request.time
+        && paced();
       allow update: if false;
+      allow delete: if signedIn() && (resource.data.uid == me() || isAdmin());
+    }
+    match /gallery/{id} {
+      allow read: if true;
+      allow create: if isAdmin();
+      allow update: if renaming();
+      allow delete: if signedIn() && (resource.data.uid == me() || isAdmin());
+    }
+    match /logs/{id} {
+      allow read: if true;
+      allow create: if isAdmin();
+      allow update: if renaming();
+      allow delete: if signedIn() && (resource.data.uid == me() || isAdmin());
+    }
+    // 그림 원본. 확인되기 전(open == false)에는 올린 사람과 관리자만 본다
+    match /pics/{id} {
+      allow get: if resource.data.open == true || (signedIn() && (resource.data.uid == me() || isAdmin()));
+      allow list: if false;
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['uid', 'data', 'open'])
+        && request.resource.data.uid == me()
+        && request.resource.data.open == false
+        && request.resource.data.data is string && request.resource.data.data.size() <= 900000
+        && paced();
+      allow update: if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['open']);
       allow delete: if signedIn() && (resource.data.uid == me() || isAdmin());
     }
 
